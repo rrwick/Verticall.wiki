@@ -12,5 +12,5 @@
     * [[Verticall summary]]
     * [[Verticall repair]]
 * Implementation details
-* Columns in pairwise tsv file
+* [[Columns in pairwise tsv file]]
 * [[FAQ and miscellaneous tips]]
