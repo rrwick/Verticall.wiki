@@ -33,7 +33,7 @@ The preceding columns are all unique to each pairwise comparison. I.e. they will
 Columns 11–13 describe the mass peak the following columns are based on:
 <ol start="11">
   <li><code>result_level</code>: either "primary" or "secondary". Each assembly pair will have one primary result. Most pairs will not have a secondary result, but some might. Two or more secondary results are rare but possible.</li>
-  <li><code>peak_distance</code>: the genomic distance of this peak. Will be equal to one of the values in the mass_peaks column.</li>
+  <li><code>peak_window_distance</code>: the genomic distance of this peak. Will be equal to one of the values in the mass_peaks column.</li>
   <li><code>peak_mass</code>: the mass associated with this peak. Primary results will have the largest mass for the pair.</li>
 </ol>
 
