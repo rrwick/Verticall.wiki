@@ -4,7 +4,7 @@
   * [[Quick start]]
   * [[Distance tree]]
   * [[ML tree]]
-* Detailed usage information:
+* Detailed usage information
   * [[Verticall pairwise]]
   * [[Verticall view]]
   * [[Verticall matrix]]
@@ -17,5 +17,7 @@
   * [[Painting contigs]]
   * [[Primary vs secondary results]]
   * [[Distance metrics]]
-* [[Columns in pairwise tsv file]]
+* Other info
+  * [[Columns in pairwise TSV file]]
+  * [[Verticall vs Gubbins vs ClonalFrameML]]
 * [[FAQ and miscellaneous tips]]
