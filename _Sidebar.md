@@ -13,5 +13,6 @@
     * [[Verticall repair]]
 * Implementation details
   * [[Distribution smoothing]]
+  * [[Primary vs secondary results]]
 * [[Columns in pairwise tsv file]]
 * [[FAQ and miscellaneous tips]]
