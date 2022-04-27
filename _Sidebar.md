@@ -12,5 +12,6 @@
     * [[Verticall summary]]
     * [[Verticall repair]]
 * Implementation details
+  * [[Distribution smoothing]]
 * [[Columns in pairwise tsv file]]
 * [[FAQ and miscellaneous tips]]
