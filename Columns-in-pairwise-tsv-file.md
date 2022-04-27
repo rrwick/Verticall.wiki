@@ -1,3 +1,5 @@
+The [[Verticall pairwise]] command produces a tsv which contains a lot of information and is in turn used by other Verticall commands. This page describes each of the columns in this file.
+
 Columns 1 and 2 indicate which pair of assemblies are being compared:
 <ol start="1">
   <li><code>assembly_a</code></li>
