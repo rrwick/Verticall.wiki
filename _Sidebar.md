@@ -15,5 +15,6 @@
   * [[Distribution smoothing]]
   * [[Painting alignments]]
   * [[Primary vs secondary results]]
+  * [[Distance metrics]]
 * [[Columns in pairwise tsv file]]
 * [[FAQ and miscellaneous tips]]
