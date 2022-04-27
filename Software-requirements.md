@@ -1,0 +1,1 @@
+Verticall runs on macOS and Linux. It requires [Python](https://www.python.org/) 3.7 or later. It also uses a few Python packages ([NumPy](http://www.numpy.org/), [pandas](https://pandas.pydata.org/), [Matplotlib](https://matplotlib.org/) and [plotnine](https://plotnine.readthedocs.io/)) but these should be taken care of by the [[installation process|Installation]].
