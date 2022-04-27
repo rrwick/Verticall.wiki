@@ -2,8 +2,8 @@ The [[Verticall pairwise]] command produces a [TSV file](https://en.wikipedia.or
 
 Columns 1 and 2 indicate which pair of assemblies are being compared:
 <ol start="1">
-  <li><code>assembly_a</code></li>
-  <li><code>assembly_b</code></li>
+  <li><code>assembly_a</code>: sample name of assembly A (taken from the assembly's filename).</li>
+  <li><code>assembly_b</code>: sample name of assembly B (taken from the assembly's filename)</li>
 </ol>
 
 Note that there may be more than one line in the tsv for a given pair (see [[Primary vs secondary results]]).
@@ -60,7 +60,7 @@ Columns 19–24 give an overview of the [[contig painting|Painting contigs]] for
   <li><code>assembly_b_unaligned_fraction</code>: the fraction of assembly B painted unaligned (expressed as a percentage).</li>
 </ol>
 
-Columns 25–50 describe the [[contig painting|Painting contigs]] in detail for each assembly:
+Columns 25–30 describe the [[contig painting|Painting contigs]] in detail for each assembly. These columns can be quite lengthy, especially when the assemblies contain many contigs:
 <ol start="25">
   <li><code>assembly_a_vertical_regions</code>: regions of assembly A painted vertical (expressed as a comma-delimited list of contig:start-end).</li>
   <li><code>assembly_a_horizontal_regions</code>: regions of assembly A painted horizontal (expressed as a comma-delimited list of contig:start-end).</li>
