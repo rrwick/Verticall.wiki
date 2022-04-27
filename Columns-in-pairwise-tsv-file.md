@@ -34,3 +34,17 @@ Columns 11–13 describe the mass peak the following columns are based on:
   <li><code>peak_distance</code>: the genomic distance of this peak. Will be equal to one of the values in the mass_peaks column.</li>
   <li><code>peak_mass</code>: the mass associated with this peak. Primary results will have the largest mass for the pair.</li>
 </ol>
+
+Columns 14 and 15 describe the [[alignment painting|Painting alignments]]:
+<ol start="14">
+  <li><code>alignments_vertical_fraction</code>: the fraction of the alignments painted vertical (expressed as a percentage).</li>
+  <li><code>alignments_horizontal_fraction</code>: the fraction of the alignments painted horizontal (expressed as a percentage).</li>
+</ol>
+
+Columns 16–18 provide [[genomic distances|Distance metrics]] based on the vertically painted regions of the alignments:
+<ol start="16">
+  <li><code>mean_vertical_window_distance</code>: the mean of all vertically painted windows in the alignments.</li>
+  <li><code>median_vertical_window_distance</code>: the <a href="https://en.wikipedia.org/wiki/Median#Interpolated_median">interpolated median</a> of all vertically painted windows in the alignments.</li>
+  <li><code>mean_vertical_distance</code>: the mean of all vertically painted regions in the alignments. This is the default distance taken by Verticall matrix.</li>
+</ol>
+
