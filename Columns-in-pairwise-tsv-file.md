@@ -48,3 +48,23 @@ Columns 16–18 provide [[genomic distances|Distance metrics]] based on the vert
   <li><code>mean_vertical_distance</code>: the mean of all vertically painted regions in the alignments. This is the default distance taken by Verticall matrix.</li>
 </ol>
 
+Columns 19–24 give an overview of the [[contig painting|Painting contigs]] for each assembly:
+<ol start="19">
+  <li><code>assembly_a_vertical_fraction</code>: the fraction of assembly A painted vertical (expressed as a percentage).</li>
+  <li><code>assembly_a_horizontal_fraction</code>: the fraction of assembly A painted horizontal (expressed as a percentage).</li>
+  <li><code>assembly_a_unaligned_fraction</code>: the fraction of assembly A painted unaligned (expressed as a percentage).</li>
+  <li><code>assembly_b_vertical_fraction</code>: the fraction of assembly B painted vertical (expressed as a percentage).</li>
+  <li><code>assembly_b_horizontal_fraction</code>: the fraction of assembly B painted horizontal (expressed as a percentage).</li>
+  <li><code>assembly_b_unaligned_fraction</code>: the fraction of assembly B painted unaligned (expressed as a percentage).</li>
+</ol>
+
+Columns 25–50 describe the [[contig painting|Painting contigs]] in detail for each assembly:
+<ol start="25">
+  <li><code>assembly_a_vertical_regions</code>: regions of assembly A painted vertical (expressed as a comma-delimited list of contig:start-end).</li>
+  <li><code>assembly_a_horizontal_regions</code>: regions of assembly A painted horizontal (expressed as a comma-delimited list of contig:start-end).</li>
+  <li><code>assembly_a_unaligned_regions</code>: regions of assembly A painted unaligned (expressed as a comma-delimited list of contig:start-end).</li>
+  <li><code>assembly_b_vertical_regions</code>: regions of assembly B painted vertical (expressed as a comma-delimited list of contig:start-end).</li>
+  <li><code>assembly_b_horizontal_regions</code>: regions of assembly B painted horizontal (expressed as a comma-delimited list of contig:start-end).</li>
+  <li><code>assembly_b_unaligned_regions</code>: regions of assembly B painted unaligned (expressed as a comma-delimited list of contig:start-end).</li>
+</ol>
+
