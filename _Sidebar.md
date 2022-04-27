@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Software requirements and installation]]
-* [[How to run Verticall]]
+* How to run Verticall
   * [[Quick start]]
   * [[Distance tree]]
   * [[ML tree]]
