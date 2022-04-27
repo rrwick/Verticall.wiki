@@ -1,4 +1,4 @@
-The [[Verticall pairwise]] command produces a [TSV file](https://en.wikipedia.org/wiki/Tab-separated_values) which contains a lot of information and is in turn used by other Verticall commands. This page describes each of the columns in this file.
+[[Verticall pairwise]] produces a [TSV file](https://en.wikipedia.org/wiki/Tab-separated_values) which contains a lot of information and is in turn used by other Verticall commands. This page describes each of the columns in this file.
 
 Columns 1 and 2 indicate which pair of assemblies are being compared:
 <ol start="1">
