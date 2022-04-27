@@ -14,6 +14,7 @@
 * Implementation details
   * [[Distribution smoothing]]
   * [[Painting alignments]]
+  * [[Painting contigs]]
   * [[Primary vs secondary results]]
   * [[Distance metrics]]
 * [[Columns in pairwise tsv file]]
