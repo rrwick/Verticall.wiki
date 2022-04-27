@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Software requirements]]
+* [[Software requirements and installation]]
 * [[Installation]]
 * [[How to run Verticall]]
   * [[Quick start]]
