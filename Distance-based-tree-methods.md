@@ -54,6 +54,11 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 
 
+## Performance
+
+
+
+
 ## Rooting
 
 In the above examples I use midpoint rooting, which is [implemented in phangorn](https://search.r-project.org/CRAN/refmans/phangorn/html/midpoint.html) and works well in many scenarios. If your tree has an outgroup, then midpoint rooting will likely place the root between the outgroup and your other samples, which is good.
