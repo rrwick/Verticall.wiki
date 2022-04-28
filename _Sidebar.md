@@ -21,4 +21,5 @@
   * [[Columns in pairwise TSV file]]
   * [[Distance-based tree methods]]
   * [[Verticall vs Gubbins vs ClonalFrameML]]
+  * [[Effect of assembly quality]]
 * [[FAQ and miscellaneous tips]]
