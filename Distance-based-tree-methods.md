@@ -43,3 +43,20 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 ```bash
 fastme --method B --nni B --spr -i verticall.phylip -o verticall.newick -I verticall.info
 ```
+```R
+library(ape)
+library(phangorn)
+tree <- read.tree("verticall.newick")            # load in the tree
+tree$edge.length <- pmax(tree$edge.length, 0.0)  # set any negative branch lengths to zero
+tree <- midpoint(tree)                           # midpoint-root the tree
+write.tree(tree, "verticall.newick")             # save the tree to file in Newick format
+```
+
+
+
+## Rooting
+
+In the above examples I use midpoint rooting, which is simple and works well in most scenarios. If your tree has an outgroup, then midpoint rooting will likely place the root between the outgroup and your other samples, which is good.
+
+If your tree doesn't have an outgroup, then you might also want to consider minimum variance rooting, which aims to minimise the variance of root-to-tip distances ([paper](https://doi.org/10.1371/journal.pone.0182238), [tool](https://github.com/uym2/MinVar-Rooting)).
+
