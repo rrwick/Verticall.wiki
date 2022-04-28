@@ -56,6 +56,6 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 ## Rooting
 
-In the above examples I use midpoint rooting, which is simple and works well in most scenarios. If your tree has an outgroup, then midpoint rooting will likely place the root between the outgroup and your other samples, which is good.
+In the above examples I use midpoint rooting, which is [implemented in phangorn](https://search.r-project.org/CRAN/refmans/phangorn/html/midpoint.html) and works well in many scenarios. If your tree has an outgroup, then midpoint rooting will likely place the root between the outgroup and your other samples, which is good.
 
 If your tree doesn't have an outgroup, then you might want to consider minimum variance rooting, which aims to minimise the variance of root-to-tip distances ([paper](https://doi.org/10.1371/journal.pone.0182238), [tool](https://github.com/uym2/MinVar-Rooting)).
