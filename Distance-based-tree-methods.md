@@ -39,3 +39,7 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 ## FastME v2
 
 [FastME 2.0: A Comprehensive, Accurate, and Fast Distance-Based Phylogeny Inference Program](https://doi.org/10.1093/molbev/msv150)
+
+```bash
+fastme --method B --nni B --spr -i verticall.phylip -o verticall.newick -I verticall.info
+```
