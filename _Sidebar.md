@@ -21,5 +21,6 @@
   * [[Columns in pairwise TSV file]]
   * [[Distance-based tree methods]]
   * [[Verticall vs Gubbins vs ClonalFrameML]]
-  * [[Effect of assembly quality]]
+  * [[Effect of assembly fragmentation]]
+  * [[Effect of smoothing factor]]
 * [[FAQ and miscellaneous tips]]
