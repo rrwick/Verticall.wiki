@@ -32,7 +32,7 @@ I then ran [[Verticall pairwise]] on each set of assemblies. This gave 56 pairwi
 
 Figure 1 shows that from an N50 of ~100kbp and up, Verticall's distances are very consistent, producing flat lines in the plot. This means that the Verticall analysis on assemblies with a 100k N50 is nearly the same as a Verticall analysis on completed genomes. As the N50 decreases from 100k down to 1k, the distances accumulate more and more noise and there are a couple instances of strange behaviour (discussed more below). Below an N50 of 1k, Verticall's distances trend downwards – i.e. with very fragmented assemblies, Verticall seems to underestimate pairwise distance.
 
-Between an N50 of about 3k to 100k, MSB1_1D behaved strangely when compared to MSB1_1A and MSB1_8G. This can be seen as the green and purple lines which bounce between a distance of about 0.008 and 0.001. What's going on here, and is it due to the assembly N50?
+Between an N50 of about 3k to 100k, MSB1_1D behaved strangely when compared to MSB1_1A and MSB1_8G. This can be seen as the green and purple lines which bounce between a distance of about 0.008 and 0.001. This result is actually _not_ due to assembly fragmentation but instead is a case where a pair of assemblies is sensitive to the smoothing factor. This case is described in greater detail on the [[Effect of smoothing factor]] page, so read more there.
 
 Another oddity occurred with the MINF_9A-vs-MSB1_8B pair which switched from a very close distance (near zero) at N50s about 3k to a greater distance (~0.002) at N50s below 3k.
 
