@@ -25,5 +25,13 @@ I then ran [[Verticall pairwise]] on each set of assemblies. This gave 56 pairwi
 
 The above plot shows pairwise distance vs assembly N50. There are 56 lines, each representing an ordered pair of assemblies.
 
+From an N50 of ~100kbp and up, Verticall's distances are very consistent, producing flat lines in the plot. This means that the Verticall analysis on assemblies with a 100k N50 is nearly the same as a Verticall analysis on completed genomes. As the N50 decreases from 100k down to 1k, the distances accumulate more and more noise, and there are a couple instance of strange behaviour (discussed more below). Below an N50 of 1k, Verticall's distances trend downwards – i.e. in very fragmented assemblies, Verticall seems to underestimate pairwise distances.
+
+
+
+
+
 
 ## Conclusions
+
+Based on these results, I recommend an assembly N50 of 100k or greater for ideal results with Verticall. Conveniently, this should be attainable for most bacterial genomes using modern short read sequencing. Assemblies with an N50 of down to 10k are less ideal but still probably usable. Assemblies with an N50 of down to 1k can potentially be used in Verticall, but the results should be interpreted more cautiously. And any assembly with an N50 below 1k is rubbish!
