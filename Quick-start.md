@@ -22,7 +22,7 @@ Take a look at their wiki pages for a more detailed discussion of each approach.
 * Requirements:
   * An assembly for each of your genomes in FASTA format.
   * A reference sequence in FASTA format.
-  * A whole-genome pseudo-alignment in FASTA format.(https://github.com/nickjcroucher/gubbins/blob/master/docs/gubbins_manual.md#input-files-and-workflow) can make a suitable alignment.
+  * A whole-genome pseudo-alignment in FASTA format.
 * Step 1: perform pairwise comparisons of each assembly to the reference with [[Verticall pairwise]]:
   * `verticall pairwise -i assembly_dir -o verticall.tsv -r Reference.fasta`
 * Step 2: mask horizontal regions using [[Verticall mask]]:
