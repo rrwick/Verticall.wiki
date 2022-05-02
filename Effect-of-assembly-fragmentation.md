@@ -21,11 +21,16 @@ I then ran [[Verticall pairwise]] on each set of assemblies. This gave 56 pairwi
 
 ## Results and discussion
 
-<p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/fragmentation_distance_vs_n50.png" alt="Assembly fragmentation distance vs N50" width="70%"></p>
+<table>
+    <tr>
+        <td>
+            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/fragmentation_distance_vs_n50.png" alt="Assembly fragmentation distance vs N50" width="100%"></p>
+            Figure 1: Verticall pairwise distance vs assembly N50. There are 56 lines, each representing an ordered pair of assemblies.
+        </td>
+    </tr>
+</table>
 
-The above plot shows pairwise distance vs assembly N50. There are 56 lines, each representing an ordered pair of assemblies.
-
-From an N50 of ~100kbp and up, Verticall's distances are very consistent, producing flat lines in the plot. This means that the Verticall analysis on assemblies with a 100k N50 is nearly the same as a Verticall analysis on completed genomes. As the N50 decreases from 100k down to 1k, the distances accumulate more and more noise, and there are a couple instance of strange behaviour (discussed more below). Below an N50 of 1k, Verticall's distances trend downwards – i.e. in very fragmented assemblies, Verticall seems to underestimate pairwise distances.
+Figure 1 shows that from an N50 of ~100kbp and up, Verticall's distances are very consistent, producing flat lines in the plot. This means that the Verticall analysis on assemblies with a 100k N50 is nearly the same as a Verticall analysis on completed genomes. As the N50 decreases from 100k down to 1k, the distances accumulate more and more noise, and there are a couple instance of strange behaviour (discussed more below). Below an N50 of 1k, Verticall's distances trend downwards – i.e. in very fragmented assemblies, Verticall seems to underestimate pairwise distances.
 
 
 
