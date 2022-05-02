@@ -12,8 +12,9 @@ These genomes also have some amount of horizontally acquired content – up to ~
 
 
 
-## Results
+## Results and discussion
 
+<p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/fragmentation_distance_vs_n50.png" alt="Assembly fragmentation distance vs N50" width="70%"></p>
 
 
 ## Conclusions
