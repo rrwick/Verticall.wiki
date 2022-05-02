@@ -44,15 +44,16 @@ Columns 15 and 16 describe the [[alignment painting|Painting alignments]]:
   <li><code>alignments_horizontal_fraction</code>: the fraction of the alignments painted horizontal (expressed as a percentage).</li>
 </ol>
 
-Columns 17–19 provide [[genomic distances|Distance metrics]] based on the vertically painted regions of the alignments:
+Columns 17–20 provide [[genomic distances|Distance metrics]] based on the vertically painted regions of the alignments:
 <ol start="17">
   <li><code>mean_vertical_window_distance</code>: the mean of all vertically painted windows in the alignments.</li>
   <li><code>median_vertical_window_distance</code>: the <a href="https://en.wikipedia.org/wiki/Median#Interpolated_median">interpolated median</a> of all vertically painted windows in the alignments.</li>
   <li><code>mean_vertical_distance</code>: the mean of all vertically painted regions in the alignments. This is the default distance taken by Verticall matrix.</li>
+  <li><code>r/m</code>: the number of genomic differences in horizontally painted regions divided by the number of genomic differences in vertically painted regions.</li>
 </ol>
 
-Columns 20–25 give an overview of the [[contig painting|Painting contigs]] for each assembly:
-<ol start="20">
+Columns 21–26 give an overview of the [[contig painting|Painting contigs]] for each assembly:
+<ol start="21">
   <li><code>assembly_a_vertical_fraction</code>: the fraction of assembly A painted vertical (expressed as a percentage).</li>
   <li><code>assembly_a_horizontal_fraction</code>: the fraction of assembly A painted horizontal (expressed as a percentage).</li>
   <li><code>assembly_a_unaligned_fraction</code>: the fraction of assembly A painted unaligned (expressed as a percentage).</li>
@@ -61,8 +62,8 @@ Columns 20–25 give an overview of the [[contig painting|Painting contigs]] for
   <li><code>assembly_b_unaligned_fraction</code>: the fraction of assembly B painted unaligned (expressed as a percentage).</li>
 </ol>
 
-Columns 26–31 describe the [[contig painting|Painting contigs]] in detail for each assembly. These columns can be quite lengthy, especially when the assemblies contain many contigs:
-<ol start="26">
+Columns 27–32 describe the [[contig painting|Painting contigs]] in detail for each assembly. These columns can be quite lengthy, especially when the assemblies contain many contigs:
+<ol start="27">
   <li><code>assembly_a_vertical_regions</code>: regions of assembly A painted vertical (expressed as a comma-delimited list of contig:start-end).</li>
   <li><code>assembly_a_horizontal_regions</code>: regions of assembly A painted horizontal (expressed as a comma-delimited list of contig:start-end).</li>
   <li><code>assembly_a_unaligned_regions</code>: regions of assembly A painted unaligned (expressed as a comma-delimited list of contig:start-end).</li>
