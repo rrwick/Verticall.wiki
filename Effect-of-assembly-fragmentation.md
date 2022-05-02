@@ -25,7 +25,7 @@ I then ran [[Verticall pairwise]] on each set of assemblies. This gave 56 pairwi
     <tr>
         <td>
             <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/fragmentation_distance_vs_n50.png" alt="Assembly fragmentation distance vs N50" width="100%"></p>
-            Figure 1: Verticall pairwise distance vs assembly N50. There are 56 lines, each representing an ordered pair of assemblies.
+            <b>Figure 1</b>: Verticall pairwise distance vs assembly N50. There are 56 lines, each representing an ordered pair of assemblies.
         </td>
     </tr>
 </table>
@@ -34,7 +34,7 @@ Figure 1 shows that from an N50 of ~100kbp and up, Verticall's distances are ver
 
 Between an N50 of about 3k to 100k, MSB1_1D behaved strangely when compared to MSB1_1A and MSB1_8G. This can be seen as the green and purple lines which bounce between a distance of about 0.008 and 0.001. What's going on here, and is it due to the assembly N50?
 
-
+Another oddity occurred with the MINF_9A-vs-MSB1_8B pair which switched from a very close distance (near zero) at N50s about 3k to a greater distance (~0.002) at N50s below 3k.
 
 
 ## Conclusions
