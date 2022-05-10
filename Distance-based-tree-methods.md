@@ -2,7 +2,7 @@ This page describes some methods which can turn a [PHYLIP distance matrix](https
 
 
 
-## BIONJ
+## BIONJ (CLI)
 
 [BIONJ: an improved version of the NJ algorithm based on a simple model of sequence data](https://doi.org/10.1093/oxfordjournals.molbev.a025808)
 
@@ -28,6 +28,9 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 ```
 
 
+
+## BIONJ (ape)
+
 BIONJ is also [implemented in ape](https://search.r-project.org/CRAN/refmans/ape/html/bionj.html), so you can do the whole process (tree building and final tweaks) in R:
 ```r
 library(ape)
@@ -41,7 +44,7 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 
 
-## FastME v1
+## FastME v1 (ape)
 
 [Fast and Accurate Phylogeny Reconstruction Algorithms Based on the Minimum-Evolution Principle](https://link.springer.com/chapter/10.1007/3-540-45784-4_27)
 
@@ -58,7 +61,7 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 
 
-## FastME v2
+## FastME v2 (CLI)
 
 [FastME 2.0: A Comprehensive, Accurate, and Fast Distance-Based Phylogeny Inference Program](https://doi.org/10.1093/molbev/msv150)
 
