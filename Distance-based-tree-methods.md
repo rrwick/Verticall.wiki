@@ -17,7 +17,7 @@ Then build a tree like this:
 bionj verticall.phylip verticall.newick
 ```
 
-After building the tree, I like to do some final tweak in R:
+After building the tree, I like to do some final tweaks in R:
 ```R
 library(ape)
 library(phangorn)
