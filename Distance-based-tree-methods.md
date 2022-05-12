@@ -69,7 +69,9 @@ FastME v2 adds additional bells and whistles to the FastME algorithm. It is impl
 ```bash
 fastme --method B --nni B --spr -i verticall.phylip -o verticall.newick -I verticall.info
 ```
-Followed by tweak in R:
+One option I did _not_ include was `-q`, where FastME looks for and attempts to correct violations of the triangle inequality. While this might yield better trees, it seems to scale exponentially, and is therefore only appropriate for small datasets (e.g. <100 genomes).
+
+As before, you can follow up with tweaks in R:
 ```R
 library(ape)
 library(phangorn)
