@@ -1,11 +1,10 @@
-This page describes some methods which can turn a [PHYLIP distance matrix](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix) into a [Newick-format tree](https://evolution.genetics.washington.edu/phylip/newicktree.html).
+This page describes some approaches for turning a [PHYLIP distance matrix](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix) into a [Newick-format tree](https://evolution.genetics.washington.edu/phylip/newicktree.html).
 
 
 
 ## BIONJ (CLI)
 
 [BIONJ: an improved version of the NJ algorithm based on a simple model of sequence data](https://doi.org/10.1093/oxfordjournals.molbev.a025808)
-
 
 BIONJ is implemented in a [command line tool](http://www.atgc-montpellier.fr/bionj/download.php) which you can compile like this:
 ```bash
@@ -19,8 +18,7 @@ bionj verticall.phylip verticall.newick
 
 After building the tree, I like to do some final tweaks in R:
 ```R
-library(ape)
-library(phangorn)
+library(ape); library(phangorn)
 tree <- read.tree("verticall.newick")            # load in the tree
 tree$edge.length <- pmax(tree$edge.length, 0.0)  # set any negative branch lengths to zero
 tree <- midpoint(tree)                           # midpoint-root the tree
@@ -33,8 +31,7 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 BIONJ is also [implemented in ape](https://search.r-project.org/CRAN/refmans/ape/html/bionj.html), so you can do the whole process (tree building and final tweaks) in R:
 ```r
-library(ape)
-library(phangorn)
+library(ape); library(phangorn)
 distances <- readDist("verticall.phylip")        # load in the distance matrix
 tree <- bionj(distances)                         # build a tree using BIONJ
 tree$edge.length <- pmax(tree$edge.length, 0.0)  # set any negative branch lengths to zero
@@ -50,14 +47,15 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 Like BIONJ, this method is [implemented in ape](https://search.r-project.org/CRAN/refmans/ape/html/fastme.html) so can be run in R:
 ```r
-library(ape)
-library(phangorn)
+library(ape); library(phangorn)
 distances <- readDist("verticall.phylip")        # load in the distance matrix
 tree <- fastme.bal(distances)                    # build a tree using FastME v1
 tree$edge.length <- pmax(tree$edge.length, 0.0)  # set any negative branch lengths to zero
 tree <- midpoint(tree)                           # midpoint-root the tree
 write.tree(tree, "verticall.newick")             # save the tree to file in Newick format
 ```
+
+BIONJ in ape produces a nearly identical tree to the CLI tool above, the main difference being that ape gives more numerical precision in its branch lengths. For example, the BIONJ CLI tool might give a branch length of `0.000050` where BIONJ in ape would give `4.960667866e-05`.
 
 
 
@@ -73,8 +71,7 @@ One option I did _not_ include was `-q`, where FastME looks for and attempts to 
 
 As before, you can follow up with tweaks in R:
 ```R
-library(ape)
-library(phangorn)
+library(ape); library(phangorn)
 tree <- read.tree("verticall.newick")            # load in the tree
 tree$edge.length <- pmax(tree$edge.length, 0.0)  # set any negative branch lengths to zero
 tree <- midpoint(tree)                           # midpoint-root the tree
@@ -90,6 +87,6 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 ## Rooting
 
-In the above examples I use midpoint rooting, which is [implemented in phangorn](https://search.r-project.org/CRAN/refmans/phangorn/html/midpoint.html) and works well in many scenarios. If your tree has an outgroup, then midpoint rooting will likely place the root between the outgroup and your other samples, which is good.
+In the above examples I use midpoint rooting, which is [implemented in phangorn](https://search.r-project.org/CRAN/refmans/phangorn/html/midpoint.html) and works well in many scenarios. If your tree has an outgroup, then midpoint rooting should place the root between the outgroup and your other samples, which is probably what you want.
 
 If your tree doesn't have an outgroup, then you might want to consider minimum variance rooting, which aims to minimise the variance of root-to-tip distances ([paper](https://doi.org/10.1371/journal.pone.0182238), [tool](https://github.com/uym2/MinVar-Rooting)).
