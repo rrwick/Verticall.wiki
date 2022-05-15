@@ -82,7 +82,23 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 ## Performance
 
+<table>
+    <tr>
+        <td>
+            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_time.png" alt="Time vs genome count for distance-based trees" width="100%"></p>
+            <b>Figure 1</b>: Time vs genome count for distance-based tree-building algorithms.
+        </td>
+    </tr>
+</table>
 
+<table>
+    <tr>
+        <td>
+            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_memory.png" alt="Memory vs genome count for distance-based trees" width="100%"></p>
+            <b>Figure 2</b>: Memory vs genome count for distance-based tree-building algorithms.
+        </td>
+    </tr>
+</table>
 
 
 ## Rooting
