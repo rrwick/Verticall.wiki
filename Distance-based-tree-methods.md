@@ -82,10 +82,12 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 ## Performance
 
+To test computational performance, I ran the above tree-building approaches (exactly as they are written above) on my Macbook (M1 Pro).
+
 <table>
     <tr>
         <td>
-            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_time.png" alt="Time vs genome count for distance-based trees" width="100%"></p>
+            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_time.png" alt="Time vs genome count for distance-based trees" width="90%"></p>
             <b>Figure 1</b>: Time vs genome count for distance-based tree-building algorithms.
         </td>
     </tr>
@@ -94,7 +96,7 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 <table>
     <tr>
         <td>
-            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_memory.png" alt="Memory vs genome count for distance-based trees" width="100%"></p>
+            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_memory.png" alt="Memory vs genome count for distance-based trees" width="90%"></p>
             <b>Figure 2</b>: Memory vs genome count for distance-based tree-building algorithms.
         </td>
     </tr>
