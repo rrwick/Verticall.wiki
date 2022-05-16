@@ -82,7 +82,7 @@ write.tree(tree, "verticall.newick")             # save the tree to file in Newi
 
 ## Performance
 
-To test computational performance, I ran the above tree-building approaches (exactly as they are written above) on my Macbook (M1 Pro).
+To test computational performance, I ran the above tree-building approaches (exactly as they are written above) on my Macbook (M1 Pro), measuring time and memory.
 
 <table>
     <tr>
