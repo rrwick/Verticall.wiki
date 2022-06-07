@@ -13,11 +13,11 @@
   * [[Verticall repair]]
 * Implementation details
   * [[Overview]]
-  * Step 1: [[Aligning the assemblies]]
-  * Step 2: [[Building a distance distribution]]
-  * Step 3: [[Smoothing the distance distribution]]
-  * Step 4: [[Painting the alignments]]
-  * Step 5: [[Painting the contigs]]
+  * [[Aligning the assemblies]]
+  * [[Building a distance distribution]]
+  * [[Smoothing the distance distribution]]
+  * [[Painting the alignments]]
+  * [[Painting the contigs]]
   * [[Primary vs secondary results]]
   * [[Distance metrics]]
 * Other info
