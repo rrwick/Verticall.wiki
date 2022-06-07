@@ -21,7 +21,7 @@ for f in *.fasta; do
 done
 ```
 
-If you have a lot of assembly, you can [run that loop in parallel](https://unix.stackexchange.com/a/216475/316196):
+If you have a lot of assemblies, you can [run that loop in parallel](https://unix.stackexchange.com/a/216475/316196):
 ```bash
 N=16
 (
