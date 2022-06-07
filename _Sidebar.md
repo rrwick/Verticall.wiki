@@ -12,6 +12,7 @@
   * [[Verticall summary]]
   * [[Verticall repair]]
 * Implementation details
+  * [[Overview]]
   * [[Distribution smoothing]]
   * [[Painting alignments]]
   * [[Painting contigs]]
