@@ -24,7 +24,7 @@ I then ran [[Verticall pairwise]] on each set of assemblies. This gave 56 pairwi
 <table>
     <tr>
         <td>
-            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/fragmentation_distance_vs_n50.png" alt="Assembly fragmentation distance vs N50" width="100%"></p>
+            <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/fragmentation_distance_vs_n50-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/fragmentation_distance_vs_n50.png" alt="Assembly fragmentation distance vs N50" width="100%"></picture></p>
             <b>Figure 1</b>: Verticall pairwise distance vs assembly N50. There are 56 lines, each representing an ordered pair of assemblies.
         </td>
     </tr>
