@@ -1,4 +1,4 @@
-Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), but its core process involves a pairwise assembly comparison, e.g. comparing assembly A to assembly B.
+While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise assembly comparisons are at its core. So to really understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
 
 The main steps involved in each pairwise comparison are:
 1. [[Aligning the assemblies]]. Verticall first produces a set of alignments between homologous sequences in the two assemblies.
