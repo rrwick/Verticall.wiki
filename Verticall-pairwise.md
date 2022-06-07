@@ -1,3 +1,14 @@
+The `verticall pairwise` command is at the core of Verticall's functionality and is part of both the [[distance tree]] and [[ML tree]] approaches.
+
+
+
+## Example usage
+
+
+
+## Important settings
+
+
 
 ## Full help output
 ```
