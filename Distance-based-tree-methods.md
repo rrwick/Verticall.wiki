@@ -96,7 +96,7 @@ To test computational performance, I ran the above tree-building approaches (exa
 <table>
     <tr>
         <td>
-            <picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/distance_tree_memory-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_memory.png" alt="Memory vs genome count for distance-based trees" width="90%"></picture>
+            <picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/distance_tree_memory-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_memory.png" alt="Memory vs genome count for distance-based trees" width="90%" class="center"></picture>
             <b>Figure 2</b>: Memory vs genome count for distance-based tree-building algorithms.
         </td>
     </tr>
