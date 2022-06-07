@@ -87,7 +87,7 @@ To test computational performance, I ran the above tree-building approaches (exa
 <table>
     <tr>
         <td>
-            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_time.png" alt="Time vs genome count for distance-based trees" width="90%"></p>
+            <p align="center"><a href="https://github.com/#gh-light-mode-only"><img src="/rrwick/Verticall/wiki/images/distance_tree_time.png" alt="Time vs genome count for distance-based trees" width="90%"></a><a href="https://github.com/#gh-dark-mode-only"><img src="/rrwick/Verticall/wiki/images/distance_tree_time-dark.png" alt="Time vs genome count for distance-based trees" width="90%"></a></p>
             <b>Figure 1</b>: Time vs genome count for distance-based tree-building algorithms.
         </td>
     </tr>
@@ -96,7 +96,7 @@ To test computational performance, I ran the above tree-building approaches (exa
 <table>
     <tr>
         <td>
-            <p align="center"><img src="https://github.com/rrwick/Verticall/wiki/images/distance_tree_memory.png" alt="Memory vs genome count for distance-based trees" width="90%"></p>
+            <p align="center"><a href="https://github.com/#gh-light-mode-only"><img src="/rrwick/Verticall/wiki/images/distance_tree_memory.png" alt="Memory vs genome count for distance-based trees" width="90%"></a><a href="https://github.com/#gh-dark-mode-only"><img src="/rrwick/Verticall/wiki/images/distance_tree_memory-dark.png" alt="Memory vs genome count for distance-based trees" width="90%"></a></p>
             <b>Figure 2</b>: Memory vs genome count for distance-based tree-building algorithms.
         </td>
     </tr>
