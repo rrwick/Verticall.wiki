@@ -2,8 +2,8 @@
 * [[Software requirements and installation]]
 * How to run Verticall
   * [[Quick start]]
-  * [[Distance tree]]
-  * [[ML tree]]
+  * [[Distance tree workflow]]
+  * [[ML tree workflow]]
 * Detailed usage information
   * [[Verticall pairwise]]
   * [[Verticall view]]
