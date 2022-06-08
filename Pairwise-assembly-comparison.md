@@ -1,6 +1,6 @@
 This page describes in detail the logic behind by the [[Verticall pairwise]] command. While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise comparisons are at the core of its analysis. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
 
-Briefly, Verticall uses a nonparametric approach to identify what parts of the assemblies are vertically-inherited or horizontally-inherited, relative to each other. This allows for a genomic distance that is less influenced by horizontal gene transfer. If you're interested in the nitty-gritty of how it works, read on!
+Briefly, Verticall uses a nonparametric approach to identify what parts of the assemblies are vertically-inherited or horizontally-inherited, relative to each other. This allows for a genomic distance that is less influenced (ideally not at all) by horizontal gene transfer. If you're interested in the nitty-gritty of how it works, read on!
 
 
 
