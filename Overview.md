@@ -15,22 +15,17 @@ Verticall then expands the CIGARs to make them easier to work with:
 ======X=============DDD=======X==I==========X=XX=XX=========== (expanded CIGAR)
 ```
 
-And it compresses the indels, effectively treating each indel as a single difference regardless of size:
+And it compresses the indels[^1], effectively treating each indel as a single difference regardless of size:
 ```
 ======X=============D=======X==I==========X=XX=XX=========== (simplified CIGAR)
 ```
-(If you use the `--ignore_indels` option, Verticall will remove all indels from the CIGAR – useful for when you want to consider only SNVs or you don't trust indels in your assembly.)
+A couple notes:
+* If you use the `--ignore_indels` option, Verticall will remove all indels from the CIGAR – useful for when you want to consider only SNVs or you don't trust indels in your assembly.
+* Each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies, a fact that will be important in step 5.
 
-A simple way of quantifying the genomic distance would be to now count differences and divide by the CIGAR length. For our toy example, this is 9 over 60, giving a distance of 0.15. This is similar to the concept of [gap-compressed identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity), where you count the matches instead of differences.
+A simple way of quantifying the genomic distance would be to now count differences in the simplified CIGAR and divide by the length. For our toy example, this is 9 over 60, giving a distance of 0.15. This is similar to the concept of [gap-compressed identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity), where you count the matches instead of differences.
 
-You can 
-
-
-
-
-
-
-Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies, a fact that will be important in step 5.
+You can
 
 
 
@@ -134,3 +129,4 @@ Each pairwise comparison produces a single line in Verticall's TSV output. See [
 
 
 
+[^1]: My reference.
