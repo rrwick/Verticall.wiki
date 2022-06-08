@@ -161,6 +161,20 @@ To simplify things, it is easier to consider windows which have been shrunk such
 So these window classifications can be 'painted' onto the CIGAR:
 ```
   ======X=============D=======X==I==========X=XX=XX===========
+  VVVVVVVVVVVVVVVVVVVVVVVV    VVVVVVVVVVVV            VVVVVVVV
+                          AAAA            HHHHHHHHHHHH
+
+```
+
+Ambiguous regions are then resolved based on their neighbours:
+* Ambiguous regions surrounded on both sides by vertical regions are changed to vertical.
+* Ambiguous regions that are adjacent to a horizontal region are changed to horizontal.
+* Ambiguous regions at the start/end of an alignment are changed to match their neighbouring region.
+* Ambiguous regions that span an entire alignment are conservatively changed to horizontal.
+
+For our toy example, the ambiguous region resolves to vertical:
+```
+  ======X=============D=======X==I==========X=XX=XX===========
   VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV            VVVVVVVV
                                           HHHHHHHHHHHH
 
