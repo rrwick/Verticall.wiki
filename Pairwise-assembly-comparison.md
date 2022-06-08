@@ -1,12 +1,12 @@
-This page describes in detail the logic behind by the [[Verticall pairwise]] command.
+This page describes in detail the logic behind by the [[Verticall pairwise]] command. While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise comparisons are at the core of its analysis. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
 
-While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise comparisons are at the core of its analysis. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
+Briefly, Verticall uses a nonparametric approach to identify what parts of the assemblies are vertically-inherited or horizontally-inherited, relative to each other. This allows for a genomic distance that is less influenced by horizontal gene transfer. If you're interested in the nitty-gritty of how it works, read on!
 
 
 
 ## Toy example
 
-This page uses this highly simplifief toy example to illustrate the process:
+This page uses this highly simplified toy example to illustrate the process:
 ```
 assembly A: ACTCTCAGCGGAACTGCCGCTATGCTTTACACATACCGTAGGACGTAGGTGGGCCGATCTATCGCAGAA
 assembly B: TGGTCTCAGAGGAACTGCCGCTATTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
@@ -43,7 +43,7 @@ Note that each position of a simplified CIGAR can be mapped back onto the contig
 
 A simple way of quantifying the genomic distance would be to now count differences in the simplified CIGAR and divide by the length. For our toy example, this is 9 over 60, giving a distance of 0.15. This is similar to the concept of [gap-compressed identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity)<sup>[2](#identity)</sup>.
 
-However, in our case, this distance is elevated by the cluster of five mismatches. What if those mismatches were horizontally-acquired, and we therefore want to exclude them from our genomic distance? This is the exact scenario Verticall was made for: identifying regions of the alignments that look different from the rest and masking them out of the distance calculation. Read on!
+However, in our case, this distance is elevated by the cluster of five mismatches. What if those mismatches were horizontally-acquired, and we therefore want to exclude them from our genomic distance? This is the exact scenario Verticall was made for: identifying regions of the alignments that look different from the rest and masking them out of the distance calculation.
 
 
 
@@ -77,7 +77,7 @@ differences per window
 
 ## Step 3: smooth and partition the distribution
 
-For our toy example, the distribution works as-is and doesn't require smoothing. But for real cases, there is often a fair bit of noise in the distribution, and so it is smoothed at this point. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for how this looks and the [[Effect of smoothing factor]] page for a more detailed explanation.
+Our toy example is too small to demonstrate smoothing, and due to its simple nature, its distribution doesn't require smoothing. But for real cases, there is typically noise in the distribution, and so Verticall smooths it so it can better identify peaks. It does this by conducting [kernel smoothing](https://en.wikipedia.org/wiki/Kernel_smoother) with an Epanechnikov kernel. However, instead of using a constant [smoothing bandwidth](https://en.wikipedia.org/wiki/Kernel_density_estimation#Bandwidth_selection), its bandwidth is a function of the _x_-axis of the distribution. Specifically, the bandwidth is equal to _d_<sup><i>s</i></sup>, where _d_ is the difference count and _s_ is the smoothing factor (set by `--smoothing_factor`). This has the effect of little-to-no smoothing on the left side of the distribution (low numbers of differences) and an increasing amount of smoothing on the right side of the distribution (high numbers of differences). See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) and the [[Effect of smoothing factor]] page for a more information on smoothing.
 
 Verticall then identifies peaks in the smoothed distribution by starting at local maxima (2 in our toy example) and broadening them to the local minima:
 ```
