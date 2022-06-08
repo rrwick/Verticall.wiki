@@ -185,7 +185,7 @@ Each pairwise comparison produces a single line in Verticall's TSV output. See [
 
 <a name="ignoreindels">1</a>: If you use the `--ignore_indels` option, Verticall will remove all indels from the CIGAR. This is useful for when you want to consider only SNVs or you don't trust indels in your assembly, e.g. when using a sequencing platform with a high rate of homopolymer indel errors.
 
-<a name="identity">2</a>: Identity equals one minus distance. So to calculate distance (as Verticall does) you count the mismatches/indels in the CIGAR, while for identity you count the matches in the CIGAR.
+<a name="identity">2</a>: Identity equals one minus distance. So to calculate distance (as Verticall does) you count the mismatches+indels in the CIGAR, while for identity you count the matches in the CIGAR.
 
 <a name="windowsize">3</a>: This window size and step were chosen by me to make the example easy to understand. In real assembly pairs, Verticall dynamically chooses a window size which gives a target number of total windows (set by `--window_count`, default=50000), and it uses a window step equal to 1% of the window size.
 
