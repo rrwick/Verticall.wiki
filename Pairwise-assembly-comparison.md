@@ -77,7 +77,7 @@ differences per window
 
 ## Step 3: smooth and partition the distribution
 
-Our toy example is too small to demonstrate smoothing, and due to its simple nature, its distribution doesn't require smoothing. But for real cases, the distribution is typically noisy, so Verticall smooths it to better identify peaks. It does this by conducting [kernel smoothing](https://en.wikipedia.org/wiki/Kernel_smoother) with an Epanechnikov kernel. However, instead of a constant [smoothing bandwidth](https://en.wikipedia.org/wiki/Kernel_density_estimation#Bandwidth_selection), Verticall uses a bandwidth that is a function of the distribution's _x_-axis. Specifically, the bandwidth is equal to _d_<sup><i>s</i></sup>, where _d_ is the difference count and _s_ is the value set by `--smoothing_factor` (default of 0.8, check out [this interactive Desmos plot](https://www.desmos.com/calculator/hb9yinuiab)). This has the effect of little-to-no smoothing on the left side of the distribution and an increasing amount of smoothing on the right side of the distribution. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) and the [[Effect of smoothing factor]] page for a more information on smoothing.
+Our toy example is too small to demonstrate smoothing, and due to its simple nature, its distribution doesn't require smoothing. But for real cases, the distribution is typically noisy, so Verticall smooths it to better identify peaks. It does this by conducting [kernel smoothing](https://en.wikipedia.org/wiki/Kernel_smoother) with an Epanechnikov kernel. However, instead of a constant [smoothing bandwidth](https://en.wikipedia.org/wiki/Kernel_density_estimation#Bandwidth_selection), Verticall uses a bandwidth that is a function of the distribution's _x_-axis. Specifically, the bandwidth is equal to _d_<sup><i>s</i></sup>, where _d_ is the difference count and _s_ is the value set by `--smoothing_factor` (default of 0.8, check out [this interactive plot](https://www.desmos.com/calculator/hb9yinuiab)). This has the effect of little-to-no smoothing on the left side of the distribution and an increasing amount of smoothing on the right side of the distribution. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) and the [[Effect of smoothing factor]] page for more information on smoothing.
 
 Verticall then identifies peaks in the smoothed distribution by starting at local maxima (2 in our toy example) and broadening them to the local minima:
 ```
@@ -140,7 +140,7 @@ In our toy example: _t_<sub>v-low</sub> = -∞, _t_<sub>low</sub> = -∞, _t_<su
 
 ## Step 4: paint the alignments
 
-Now that each difference-count has a classification, we can apply those to our sliding windows (V=vertical, A=ambiguous, H=horizontal):
+Now that each difference-count has a classification, we can apply those to our sliding windows (`V`=vertical, `A`=ambiguous, `H`=horizontal):
 ```
   ======X=============D=======X==I==========X=XX=XX===========
 1:VVVVVVVVVVVV      3:AAAAAAAAAAAA      5:HHHHHHHHHHHH
@@ -186,11 +186,24 @@ If we are only interested in the distance between assemblies (e.g. for the [[Dis
 
 ## Step 5: paint the contigs
 
-The 'paint' is then transferred back onto the contigs, so each region is classified as either vertical, horizontal or unaligned.
+Since the positions of the painted CIGAR can be mapped back onto the original sequences, Verticall can now transfer the 'paint' back onto onto the contigs:
+```
+assembly A: ACTCTCAGCGGAACTGCCGCTATGCTTTACACATACCGTAGGACGTAGGTGGGCCGATCTATCGCAGAA
+            UUVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVHHHHHHHHHHHHVVVVVVVVUUUUUU
+
+assembly B: TGGTCTCAGAGGAACTGCCGCTATTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
+            UUUVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVHHHHHHHHHHHHVVVVVVVVUUUUU
+```
+Note that in addition to vertical and horizontal (which came from the painted CIGAR) there is a third 'colour': unaligned (shown above as `U`). This indicates which regions of the assemblies were not covered by any of the pairwise alignments, i.e. sequences unique to just one of the assemblies.
+
+This contig-level painting is needed for the [[ML tree workflow]], where we want to mask out parts of a whole-genome pseudo-alignment.
 
 
 
-Each pairwise comparison produces a single line in Verticall's TSV output. See [[Columns in pairwise TSV file]] for a full description of that file. There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]]. And in some cases, partitioning the distance distribution can be ambiguous, leading to multiple results for a single assembly pair – see [[Primary vs secondary results]].
+## TSV output
+
+Each pairwise comparison carried out by the [[Verticall pairwise]] command produces a single line in the TSV output file. This file contains a lot of information about all the steps described above and is used by other Verticall commands: [[Verticall matrix]], [[Verticall mask]] and [[Verticall summary]]. See [[Columns in pairwise TSV file]] for a full description of that file.
+
 
 
 ## Footnotes
