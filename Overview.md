@@ -57,9 +57,9 @@ differences per window
 
 ## Step 3: smooth and partition the distribution
 
-For this toy example, the distribution works as-is and doesn't require smoothing. But for real cases, there is often a fair bit of noise in the distribution, and so it is smoothed at this point. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for how this looks.
+For our toy example, the distribution works as-is and doesn't require smoothing. But for real cases, there is often a fair bit of noise in the distribution, and so it is smoothed at this point. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for how this looks.
 
-Verticall then identifies peaks in the smoothed distribution by starting at local maxima (2 in the toy example) and broadening them to the local minima:
+Verticall then identifies peaks in the smoothed distribution by starting at local maxima (2 in our toy example) and broadening them to the local minima:
 ```
       ┃
       ┃
@@ -113,6 +113,8 @@ The exact rules for partitioning the smoothed distribution are as follows:
   * Vertical: _t_<sub>low</sub> ≤ _d_ ≤ _t_<sub>high</sub>
   * Ambiguous: _t_<sub>high</sub> < _d_ ≤ _t_<sub>v-high</sub>
   * Horizontal: _t_<sub>v-high</sub> < _d_
+
+In our toy example: _t_<sub>v-low</sub> = -∞, _t_<sub>low</sub> = -∞, _t_<sub>high</sub> = 2, _t_<sub>v-high</sub> = 3.5
 
 
 
