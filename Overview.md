@@ -6,7 +6,24 @@ The steps below describe the process carried out by [[Verticall pairwise]] for e
 
 ## Step 1: Align the assemblies
 
-Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2).
+Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This produces a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that describes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
+
+Verticall then expands the CIGARs to make them easier to work with. As a toy example, the CIGAR `10=1X8=2D7=1I9=2X1=1X2=2X12=` would expand to:
+```
+==========X========DD=======I=========XX=X==XX============
+```
+
+Verticall then compresses the indels, effectively treating each indel as a single difference, regardless of size:
+```
+==========X========D=======I=========XX=X==XX============
+```
+
+Or if the user supplied the `--ignore_indels` option, Verticall removes all indels from the CIGAR:
+```
+==========X========================XX=X==XX============
+```
+
+Each position of these expanded CIGAR strings can be mapped back onto the two assemblies, a fact that will be important in step 5.
 
 
 
