@@ -1,21 +1,23 @@
-While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise assembly comparisons are at its core. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
+While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise comparisons are at the core of its analysis. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
 
-The steps below describe the process carried out by [[Verticall pairwise]] for each pair of assemblies.
+The steps below describe the process carried out by [[Verticall pairwise]] for a pair of assemblies, using a toy example to illustrate the process. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for real assembly pairs.
 
 
 
 ## Step 1: Align the assemblies
 
-Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This produces a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that describes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
+Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This produces a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that includes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
 
-Verticall then expands the CIGARs to make them easier to work with. As a toy example, the CIGAR `10=1X9=3D8=1I10=2X1=1X2=2X12=` would expand to:
+For our toy example, let's pretend that minimap2 makes a single alignment with a CIGAR of `10= 1X 9= 3D 8= 1I 10= 2X 1= 1X 2= 2X 12=` (spaces added here to improve readability).
+
+Verticall then expands the CIGARs to make them easier to work with:
 ```
-==========X=========DDD========I==========XX=X==XX============
+expanded CIGAR: ==========X=========DDD========I==========XX=X==XX============
 ```
 
-Verticall then compresses the indels, effectively treating each indel as a single difference, regardless of size:
+And then it compresses the indels, effectively treating each indel as a single difference regardless of size:
 ```
-==========X=========D========I==========XX=X==XX============
+simplified (compressed-indel) CIGAR: ==========X=========D========I==========XX=X==XX============
 ```
 
 Or if the user supplied the `--ignore_indels` option, Verticall removes all indels from the CIGAR:
@@ -29,7 +31,7 @@ Each position of these expanded CIGAR strings can be mapped back onto the two as
 
 ## Step 2: Build a distance distribution
 
-Using a sliding window over the alignments, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies, depending on where the in alignments you look.
+Using a sliding window over the alignment CIGARs, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies, depending on where the in alignments you look.
 
 ```
   ==========X=========D========I==========XX=X==XX============
@@ -84,12 +86,14 @@ differences per window: 0  1  2  3  4  5
 The thresholds determined from the distribution are then used to 'paint' the alignments as either vertical or horizontal.
 
 ```
-     CIGAR: ==========X=========D========I==========XX=X==XX============
-  vertical: VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV          VVVVVVVVVV
-horizontal:                                         HHHHHHHHHH
+             CIGAR: ==========X=========D========I==========XX=X==XX============
+  painted vertical: VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV          VVVVVVVVVV
+painted horizontal:                                         HHHHHHHHHH
 ```
 
-Mean vertical distance: 
+There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance'.
+
+For our toy example: (3 differences in vertical regions) / (50 total vertical positions) = 0.06
 
 
 ## Step 5: Paint the contigs
