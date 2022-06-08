@@ -7,6 +7,8 @@ The main steps involved in each pairwise comparison are:
 4. [[Painting the alignments]]. The thresholds determined from the distribution are then used to 'paint' the alignments as either vertical or horizontal.
 5. [[Painting the contigs]]. The 'paint' is then transferred back onto the contigs, so each region is classified as either vertical, horizontal or unaligned.
 
+Each pairwise comparison produces a single line in Verticall's TSV file. See [[Columns in pairwise TSV file]] for a full description of that file.
+
 There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]]. And in some cases, partitioning the distance distribution can be ambiguous, leading to multiple results for a single assembly pair – see [[Primary vs secondary results]].
 
 
