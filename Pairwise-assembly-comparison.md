@@ -26,10 +26,7 @@ Verticall first produces a set of alignments between homologous sequences in the
 TGGTCTCAGAGGAACTGCCGCTA---TTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
 ```
 
-Each alignment has a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) that describes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`). Most of the operations described on this page work on CIGARs, with the actual sequences only returning in [Step 5](#step-5-paint-the-contigs). In our toy example, the CIGAR string looks like this:
-```
-6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=
-```
+Each alignment has a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) that describes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`). Most of the operations described on this page work on CIGARs, with the actual sequences only returning in [Step 5](#step-5-paint-the-contigs). In our toy example, the CIGAR string looks like this: `6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=`
 
 Verticall then expands the CIGARs to make them easier to work with:
 ```
