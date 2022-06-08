@@ -77,6 +77,7 @@ Verticall then identifies peaks in the smoothed distribution by starting at loca
 ```
 Each peak has an associated mass<sup>[3](#peakmass)</sup>, and Verticall chooses the one with the largest mass as the 'true' distance peak, i.e. the vertically-inherited part of the alignment<sup>[4](#closecall)</sup>.
 
+Verticall then partitions the distribution into three categories: vertical (confidently part of the most-massive peak), horizontal (confidently _not_ part of the most-massive peak) and ambiguous (in between):
 ```
       ┃
       ┃
@@ -92,6 +93,23 @@ Each peak has an associated mass<sup>[3](#peakmass)</sup>, and Verticall chooses
            ┗━┛
         ambiguous
 ```
+The specific rules for partitioning the smoothed distribution are as follows:
+* Set 'high' and 'very-high' thresholds to the right of the most-massive peak:
+  * Starting at the local maximum in the most-massive peak (max<sub>peak</sub>), identify the local minimum to the right (min<sub>right</sub>) and the local maximum to the right of that (max<sub>right</sub>).
+  * The 'high' threshold (t<sub>high</sub>) is defined as halfway between the peak and the minimum to the right: (max<sub>peak</sub> + min<sub>right</sub>) / 2
+  * The 'very-high' threshold (t<sub>very-high</sub>) is defined as halfway between the minimum to the right and the maximum to the right: (min<sub>right</sub> + max<sub>right</sub>) / 2
+  * If there is no min<sub>right</sub> value (i.e. the distribution decreases to zero on the right), then t<sub>high</sub> and t<sub>very-high</sub> are set to ∞.
+* Set 'low' and 'very-low' thresholds to the left of the most-massive peak:
+  * Starting at the local maximum in the most-massive peak (max<sub>peak</sub>), identify the local minimum to the left (min<sub>left</sub>) and the local maximum to the left of that (max<sub>left</sub>).
+  * The 'low' threshold (t<sub>low</sub>) is defined as halfway between the peak and the minimum to the left: (max<sub>peak</sub> + min<sub>left</sub>) / 2
+  * The 'very-low' threshold (t<sub>very-low</sub>) is defined as halfway between the minimum to the left and the maximum to the left: (min<sub>left</sub> + max<sub>left</sub>) / 2
+  * If there is no min<sub>left</sub> value (i.e. the distribution decreases to zero on the left), then t<sub>low</sub> and t<sub>very-low</sub> are set to -∞.
+* Each distance-count (d) in the distribution is then labelled:
+  * Horizontal: d < t<sub>very-low</sub>
+  * Ambiguous: t<sub>very-low</sub> ≤ d < t<sub>low</sub>
+  * Vertical: t<sub>low</sub> ≤ d ≤ t<sub>high</sub>
+  * Ambiguous: t<sub>high</sub> < d ≤ t<sub>very-high</sub>
+  * Horizontal: t<sub>very-high</sub> < d
 
 
 ## Step 4: paint the alignments
