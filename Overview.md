@@ -29,9 +29,9 @@ However, in our case, this distance is significantly elevated by a cluster of fi
 
 ## Step 2: build a distance distribution
 
-Using a sliding window over the simplified CIGARs, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies, depending on where the in alignments you look.
+Using a sliding window over the simplified CIGARs, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies depending on where in the alignments you look.
 
-Here is our toy example using a window size of 12 and a window step of 4, resulting in 13 windows. The numbers next to each window give the difference count in that window:
+Here is our toy example using a window size of 12 and a step of 4, resulting in 13 windows. The numbers give the difference count in each window:
 ```
   ======X=============D=======X==I==========X=XX=XX===========
 1:━━━━━━━━━━━━      3:━━━━━━━━━━━━      5:━━━━━━━━━━━━
@@ -55,10 +55,11 @@ differences per window
 ```
 
 
-## Step 3: smooth the distribution
+## Step 3: smooth and partition the distribution
 
-Verticall then smooths the distance distribution, identifies peaks and partitions it into vertical and horizontal regions.
+For this toy example, the distribution works as-is and doesn't require smoothing. But for real cases, there is often a fair bit of noise in the distribution, and so it is smoothed at this point. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for how this looks.
 
+Verticall then identifies peaks in the smoothed distribution by starting at local maxima (2 in the toy example) and broadening them to the local minima:
 ```
       ┃
       ┃
@@ -74,6 +75,7 @@ Verticall then smooths the distance distribution, identifies peaks and partition
              peak 2
              (31%)
 ```
+Each peak has an associated mass<sup>[3](#peakmass)</sup>.
 
 ```
       ┃
@@ -131,3 +133,5 @@ Each pairwise comparison produces a single line in Verticall's TSV output. See [
 <a name="ignoreindels">1</a>: If you use the `--ignore_indels` option, Verticall will remove all indels from the CIGAR. This is useful for when you want to consider only SNVs or you don't trust indels in your assembly, e.g. when using a sequencing platform with a high rate of homopolymer indel errors.
 
 <a name="identity">2</a>: Identity equals one minus distance. So to calculate distance (as Verticall does) you count the mismatches/indels in the CIGAR, while for identity you count the matches in the CIGAR.
+
+<a name="peakmass">3</a>: Note that since the peaks share the local minima between them, the total mass of all peaks can exceed 100%.
