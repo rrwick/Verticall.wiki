@@ -12,7 +12,7 @@
   * [[Verticall summary]]
   * [[Verticall repair]]
 * Implementation details
-  * [[Overview]]
+  * [[Pairwise assembly comparison]]
   * [[Illustrated example 1]]
   * [[Illustrated example 2]]
   * [[Illustrated example 3]]
