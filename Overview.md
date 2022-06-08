@@ -21,7 +21,7 @@ And it compresses the indels<sup>[1](#ignoreindels)</sup>, effectively treating 
 ```
 Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies, a fact that will be important in step 5.
 
-A simple way of quantifying the genomic distance would be to now count differences in the simplified CIGAR and divide by the length. For our toy example, this is 9 over 60, giving a distance of 0.15. This is similar to the concept of [gap-compressed identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity), where you count the matches instead of differences.
+A simple way of quantifying the genomic distance would be to now count differences in the simplified CIGAR and divide by the length. For our toy example, this is 9 over 60, giving a distance of 0.15. This is similar to the concept of [gap-compressed identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity)<sup>[2](#identity)</sup>.
 
 However, in our case, this distance is significantly elevated by a cluster of five mismatches. What if those were horizontally-acquired, and we therefore don't want to consider them in our genomic distance? This is the problem Verticall aims to fix: identifying regions of the alignments that look different from the rest and masking them out of the distance calculation. Read on!
 
@@ -128,4 +128,6 @@ Each pairwise comparison produces a single line in Verticall's TSV output. See [
 
 ## Footnotes
 
-<a name="ignoreindels">1</a>: If you use the `--ignore_indels` option, Verticall will remove all indels from the CIGAR – useful for when you want to consider only SNVs or you don't trust indels in your assembly.
+<a name="ignoreindels">1</a>: If you use the `--ignore_indels` option, Verticall will remove all indels from the CIGAR. This is useful for when you want to consider only SNVs or you don't trust indels in your assembly, e.g. when using a sequencing platform with a high rate of homopolymer indel errors.
+
+<a name="identity">2</a>: Identity equals one minus distance. So to calculate distance (as Verticall does) you count the mismatches/indels in the CIGAR, while for identity you count the matches in the CIGAR.
