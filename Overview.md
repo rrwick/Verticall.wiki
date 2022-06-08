@@ -94,22 +94,22 @@ Verticall then partitions the distribution into three categories: vertical (conf
         ambiguous
 ```
 The specific rules for partitioning the smoothed distribution are as follows:
-* Set 'high' and 'very-high' thresholds to the right of the most-massive peak:
-  * Starting at the local maximum in the most-massive peak (max<sub>peak</sub>), identify the local minimum to the right (min<sub>right</sub>) and the local maximum to the right of that (max<sub>right</sub>).
-  * The 'high' threshold (t<sub>high</sub>) is defined as halfway between the peak and the minimum to the right: (max<sub>peak</sub> + min<sub>right</sub>) / 2
-  * The 'very-high' threshold (t<sub>very-high</sub>) is defined as halfway between the minimum to the right and the maximum to the right: (min<sub>right</sub> + max<sub>right</sub>) / 2
-  * If there is no min<sub>right</sub> value (i.e. the distribution decreases to zero on the right), then t<sub>high</sub> and t<sub>very-high</sub> are set to ∞.
-* Set 'low' and 'very-low' thresholds to the left of the most-massive peak:
-  * Starting at the local maximum in the most-massive peak (max<sub>peak</sub>), identify the local minimum to the left (min<sub>left</sub>) and the local maximum to the left of that (max<sub>left</sub>).
-  * The 'low' threshold (t<sub>low</sub>) is defined as halfway between the peak and the minimum to the left: (max<sub>peak</sub> + min<sub>left</sub>) / 2
-  * The 'very-low' threshold (t<sub>very-low</sub>) is defined as halfway between the minimum to the left and the maximum to the left: (min<sub>left</sub> + max<sub>left</sub>) / 2
-  * If there is no min<sub>left</sub> value (i.e. the distribution decreases to zero on the left), then t<sub>low</sub> and t<sub>very-low</sub> are set to -∞.
-* Each distance-count (d) in the distribution is then labelled:
-  * Horizontal: d < t<sub>very-low</sub>
-  * Ambiguous: t<sub>very-low</sub> ≤ d < t<sub>low</sub>
-  * Vertical: t<sub>low</sub> ≤ d ≤ t<sub>high</sub>
-  * Ambiguous: t<sub>high</sub> < d ≤ t<sub>very-high</sub>
-  * Horizontal: t<sub>very-high</sub> < d
+* Set 'high' and 'very-high' thresholds (_t_<sub>high</sub> and _t_<sub>v-high</sub>) to the right of the most-massive peak:
+  * Starting at the local maximum in the most-massive peak (_max_<sub>peak</sub>), find the local minimum to the right (_min_<sub>right</sub>) and the local maximum to the right of that (_max_<sub>right</sub>).
+  * _t_<sub>high</sub> is halfway between the peak and the minimum to the right: (_max_<sub>peak</sub> + _min_<sub>right</sub>) / 2
+  * _t_<sub>v-high</sub> is halfway between the minimum to the right and the maximum to the right: (_min_<sub>right</sub> + _max_<sub>right</sub>) / 2
+  * If there is no _min_<sub>right</sub> value (i.e. the distribution decreases to zero on the right), then _t_<sub>high</sub> and _t_<sub>v-high</sub> are set to ∞.
+* Set 'low' and 'very-low' thresholds (_t_<sub>low</sub> and _t_<sub>v-low</sub>) to the left of the most-massive peak:
+  * Starting at the local maximum in the most-massive peak (_max_<sub>peak</sub>), find the local minimum to the left (_min_<sub>left</sub>) and the local maximum to the left of that (_max_<sub>left</sub>).
+  * t<sub>low</sub> is halfway between the peak and the minimum to the left: (_max_<sub>peak</sub> + _min_<sub>left</sub>) / 2
+  * t<sub>v-low</sub> is halfway between the minimum to the left and the maximum to the left: (_min_<sub>left</sub> + _max_<sub>left</sub>) / 2
+  * If there is no _min_<sub>left</sub> value (i.e. the distribution decreases to zero on the left), then _t_<sub>low</sub> and _t_<sub>v-low</sub> are set to -∞.
+* Each distance-count (_d_) in the distribution is then labelled:
+  * Horizontal: _d_ < _t_<sub>v-low</sub>
+  * Ambiguous: _t_<sub>v-low</sub> ≤ _d_ < _t_<sub>low</sub>
+  * Vertical: _t_<sub>low</sub> ≤ _d_ ≤ _t_<sub>high</sub>
+  * Ambiguous: _t_<sub>high</sub> < _d_ ≤ _t_<sub>v-high</sub>
+  * Horizontal: _t_<sub>v-high</sub> < _d_
 
 
 ## Step 4: paint the alignments
