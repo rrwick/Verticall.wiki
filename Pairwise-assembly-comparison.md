@@ -178,7 +178,7 @@ For our toy example, the ambiguous region resolves to vertical:
   VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVHHHHHHHHHHHHVVVVVVVV
 ```
 
-There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance': the number of differences in vertical regions over the total number of vertical positions. For our toy example this is: 4 / 48 = 0.0833
+There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance': the number of differences in vertical regions over the total number of vertical positions. For our toy example this is: 4 / 48 = 0.0833. Since the horizontal region was more divergent than the rest of the sequence in this case, the mean vertical distance is less than the simple distance of 0.15 we got from our gap-compressed CIGAR.
 
 If we are only interested in the distance between assemblies (e.g. for the [[Distance tree workflow]]), then we are finished! However, if we are interested in which regions of the assemblies are vertical or horizontal, then there is one more step...
 
