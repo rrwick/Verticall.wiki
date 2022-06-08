@@ -1,6 +1,6 @@
 There are two main approaches you can take to build a tree using Verticall:
-1. [[Distance tree]]: use all pairwise comparisons in a set of assemblies to produce a distance matrix, which can be used to build a distance tree.
-2. [[ML tree]]: compare each assembly to a reference genome to mask horizontally acquired regions from a whole-genome pseudo-assembly, which can be used to build a ML tree.
+1. [[Distance tree workflow]]: use all pairwise comparisons in a set of assemblies to produce a distance matrix, which can be used to build a distance tree.
+2. [[ML tree workflow]]: compare each assembly to a reference genome to mask horizontally acquired regions from a whole-genome pseudo-assembly, which can be used to build a ML tree.
 
 Take a look at their wiki pages for a more detailed discussion of each approach. Short versions of each method are below.
 
