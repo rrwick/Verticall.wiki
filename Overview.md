@@ -75,7 +75,7 @@ Verticall then identifies peaks in the smoothed distribution by starting at loca
              peak 2
              (31%)
 ```
-Each peak has an associated mass<sup>[3](#peakmass)</sup>.
+Each peak has an associated mass<sup>[3](#peakmass)</sup>, and Verticall chooses the one with the largest mass as the 'true' distance peak, i.e. the vertically-inherited part of the alignment<sup>[4](#closecall)</sup>.
 
 ```
       ┃
@@ -135,3 +135,5 @@ Each pairwise comparison produces a single line in Verticall's TSV output. See [
 <a name="identity">2</a>: Identity equals one minus distance. So to calculate distance (as Verticall does) you count the mismatches/indels in the CIGAR, while for identity you count the matches in the CIGAR.
 
 <a name="peakmass">3</a>: Note that since the peaks share the local minima between them, the total mass of all peaks can exceed 100%.
+
+<a name="closecall">4</a>: In some cases, the most-massive peak and second-most-massive peak might have similar mass – see [[Primary vs secondary results]] for more discussion on this.
