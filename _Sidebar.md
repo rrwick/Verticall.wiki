@@ -18,9 +18,9 @@
   * [[Smoothing the distance distribution]]
   * [[Painting the alignments]]
   * [[Painting the contigs]]
+  * [[Columns in pairwise TSV file]]
   * [[Primary vs secondary results]]
   * [[Distance metrics]]
-  * [[Columns in pairwise TSV file]]
 * Other info
   * [[Distance-based tree methods]]
   * [[Verticall vs Gubbins vs ClonalFrameML]]
