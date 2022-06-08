@@ -24,7 +24,7 @@ Columns 7–10 describe the sliding windows across alignments and the resulting 
   <li><code>median_window_distance</code>: the <a href="https://en.wikipedia.org/wiki/Median#Interpolated_median">interpolated median</a> genomic distance of all windows (the interpolated median number of differences per window divided by the window size).</li>
 </ol>
 
-Column 11 describes the [[smoothed distance distribution|Distribution smoothing]]:
+Column 11 describes the [[smoothed distance distribution|Pairwise assembly comparison#step-3-smooth-and-partition-the-distribution]]:
 <ol start="11">
   <li><code>mass_peaks</code>: a comma-delimited list of all peaks in the smoothed distribution. Numbers are given as genomic distances (the number of differences per window divided by the window size).</li>
 </ol>
