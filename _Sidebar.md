@@ -16,7 +16,7 @@
   * Steps:
     1. [[Aligning the assemblies]]
     2. [[Building a distance distribution]]
-    3. [[Smoothing the distance distribution]]
+    3. [[Smoothing the distribution]]
     4. [[Painting the alignments]]
     5. [[Painting the contigs]]
   * [[Columns in pairwise TSV file]]
