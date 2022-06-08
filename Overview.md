@@ -1,6 +1,17 @@
 While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise comparisons are at the core of its analysis. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
 
-The steps below describe the process carried out by [[Verticall pairwise]] for a pair of assemblies, using a toy example to illustrate the process. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for real assembly pairs.
+
+
+## Toy example
+
+The steps below describe the process carried out by [[Verticall pairwise]] for a pair of assemblies, using this toy example to illustrate the process:
+```
+assembly A: ACTCTCAGCGGAACTGCCGCTATGCTTTACACATACCGTAGGACGTAGGTGGGCCGATCTATCGCAGAA
+assembly B: TGGTCTCAGAGGAACTGCCGCTATTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
+```
+
+See the illustrated example pages ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for real assembly pairs.
+
 
 
 
@@ -8,30 +19,37 @@ The steps below describe the process carried out by [[Verticall pairwise]] for a
 
 Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This gives a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that includes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
 
-For our toy example, let's pretend that minimap2 makes a single alignment with a CIGAR of: `6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=`
+For our toy example, we only get a single alignment:
+```
+ ACTCTCAGCGGAACTGCCGCTATGCTTTACACATA-CCGTAGGACGTAGGTGGGCCGATCTATCGCAGAA
+   |||||| |||||||||||||   ||||||| || |||||||||| |  |  |||||||||||
+TGGTCTCAGAGGAACTGCCGCTA---TTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
+
+CIGAR: 6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=
+```
 
 Verticall then expands the CIGARs to make them easier to work with:
 ```
-======X=============DDD=======X==I==========X=XX=XX=========== (expanded CIGAR)
+expanded CIGAR: ======X=============DDD=======X==I==========X=XX=XX===========
 ```
 
 And it compresses the indels<sup>[1](#ignoreindels)</sup>, effectively treating each indel as a single difference regardless of size:
 ```
-======X=============D=======X==I==========X=XX=XX=========== (simplified CIGAR)
+simplified CIGAR: ======X=============D=======X==I==========X=XX=XX===========
 ```
-Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies, a fact that will be important in step 5.
+Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies (a fact that will be important in step 5).
 
 A simple way of quantifying the genomic distance would be to now count differences in the simplified CIGAR and divide by the length. For our toy example, this is 9 over 60, giving a distance of 0.15. This is similar to the concept of [gap-compressed identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity)<sup>[2](#identity)</sup>.
 
-However, in our case, this distance is significantly elevated by a cluster of five mismatches. What if those were horizontally-acquired, and we therefore don't want to consider them in our genomic distance? This is the problem Verticall aims to fix: identifying regions of the alignments that look different from the rest and masking them out of the distance calculation. Read on!
+However, in our case, this distance is elevated by the cluster of five mismatches. What if those mismatches were horizontally-acquired, and we therefore want to exclude them from our genomic distance? This is the exact scenario Verticall was made for: identifying regions of the alignments that look different from the rest and masking them out of the distance calculation. Read on!
 
 
 
 ## Step 2: build a distance distribution
 
-Using a sliding window over the simplified CIGARs, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies depending on where in the alignments you look.
+Using a sliding window over the simplified CIGARs, Verticall counts the differences in each window.
 
-Here is our toy example using a window size of 12 and a step of 4, resulting in 13 windows. The numbers give the difference count in each window:
+Here is our toy example using a window size of 12 and a step of 4, resulting in 13 windows<sup>[3](#windowsize)</sup>. The numbers give the difference count in each window:
 ```
   ======X=============D=======X==I==========X=XX=XX===========
 1:━━━━━━━━━━━━      3:━━━━━━━━━━━━      5:━━━━━━━━━━━━
@@ -75,7 +93,7 @@ Verticall then identifies peaks in the smoothed distribution by starting at loca
              peak 2
              (31%)
 ```
-Each peak has an associated mass<sup>[3](#peakmass)</sup>, and Verticall chooses the one with the largest mass as the 'true' distance peak, i.e. the vertically-inherited part of the alignment<sup>[4](#closecall)</sup>.
+Each peak has an associated mass<sup>[4](#peakmass)</sup>, and Verticall chooses the one with the largest mass as the 'true' distance peak, i.e. the vertically-inherited part of the alignment<sup>[5](#closecall)</sup>.
 
 Verticall then partitions the distribution into three categories: vertical (confidently part of the most-massive peak), horizontal (confidently _not_ part of the most-massive peak) and ambiguous (in between):
 ```
@@ -120,27 +138,38 @@ In our toy example: _t_<sub>v-low</sub> = -∞, _t_<sub>low</sub> = -∞, _t_<su
 
 ## Step 4: paint the alignments
 
-The thresholds determined from the distribution are then used to 'paint' the alignments as either vertical or horizontal.
-
+Now that each difference-count has a classification, we can apply those to our sliding windows (V=vertical, A=ambiguous, H=horizontal):
 ```
-======X=============D=======X==I==========X=XX=XX===========
-VVVVVVVV                AAAA                HHHH
-        VVVV                VVVV                HHHH
-            VVVV                VVVV                VVVVVVVV
-                VVVV                VVVV
-                    VVVV                HHHH
-```
-
-```
-======X=============D=======X==I==========X=XX=XX===========
-VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV            VVVVVVVV
-                                        HHHHHHHHHHHH
-
+  ======X=============D=======X==I==========X=XX=XX===========
+1:VVVVVVVVVVVV      3:AAAAAAAAAAAA      5:HHHHHHHHHHHH
+    1:VVVVVVVVVVVV      2:VVVVVVVVVVVV      4:HHHHHHHHHHHH
+        0:VVVVVVVVVVVV      2:VVVVVVVVVVVV      1:VVVVVVVVVVVV
+            1:VVVVVVVVVVVV      1:VVVVVVVVVVVV
+                1:VVVVVVVVVVVV      4:HHHHHHHHHHHH
 ```
 
-There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance'.
+To simplify things, it is easier to consider windows which have been shrunk such that they are non-overlapping:
+```
+  ======X=============D=======X==I==========X=XX=XX===========
+  VVVVVVVV                AAAA                HHHH
+          VVVV                VVVV                HHHH
+              VVVV                VVVV                VVVVVVVV
+                  VVVV                VVVV
+                      VVVV                HHHH
+```
 
-For our toy example: (4 differences in vertical regions) / (48 total vertical positions) = 0.0833
+So these window classifications can be 'painted' onto the CIGAR:
+```
+  ======X=============D=======X==I==========X=XX=XX===========
+  VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV            VVVVVVVV
+                                          HHHHHHHHHHHH
+
+```
+
+There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance'. For our toy example: (4 differences in vertical regions) / (48 total vertical positions) = 0.0833
+
+If we are only interested in the distance between assemblies (e.g. for the [[Distance tree workflow]]), then we are finished! However, if we are interested in which regions of the assemblies are vertical or horizontal, then there is one more step...
+
 
 
 ## Step 5: paint the contigs
@@ -158,6 +187,8 @@ Each pairwise comparison produces a single line in Verticall's TSV output. See [
 
 <a name="identity">2</a>: Identity equals one minus distance. So to calculate distance (as Verticall does) you count the mismatches/indels in the CIGAR, while for identity you count the matches in the CIGAR.
 
-<a name="peakmass">3</a>: Note that since the peaks share the local minima between them, the total mass of all peaks can exceed 100%.
+<a name="windowsize">3</a>: This window size and step were chosen by me to make the example easy to understand. In real assembly pairs, Verticall dynamically chooses a window size which gives a target number of total windows (set by `--window_count`, default=50000), and it uses a window step equal to 1% of the window size.
 
-<a name="closecall">4</a>: In some cases, the most-massive peak and second-most-massive peak might have similar mass – see [[Primary vs secondary results]] for more discussion on this.
+<a name="peakmass">4</a>: Note that since the peaks share the local minima between them, the total mass of all peaks can exceed 100%.
+
+<a name="closecall">5</a>: In some cases, the most-massive peak and second-most-massive peak might have similar mass – see [[Primary vs secondary results]] for more discussion on this.
