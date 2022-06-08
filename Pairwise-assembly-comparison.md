@@ -26,9 +26,9 @@ For our toy example, we only get a single alignment:
  ACTCTCAGCGGAACTGCCGCTATGCTTTACACATA-CCGTAGGACGTAGGTGGGCCGATCTATCGCAGAA
    |||||| |||||||||||||   ||||||| || |||||||||| |  |  |||||||||||
 TGGTCTCAGAGGAACTGCCGCTA---TTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
-
-CIGAR: 6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=
 ```
+
+The most important part of this alignment for Verticall is the CIGAR: `6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=`. Most of the operations described on this page work on CIGARs, with the actual sequences only returning in [Step 5](#step-5-paint-the-contigs).
 
 Verticall then expands the CIGARs to make them easier to work with:
 ```
@@ -39,7 +39,6 @@ And it compresses the indels<sup>[1](#ignoreindels)</sup>, effectively treating 
 ```
 simplified CIGAR: ======X=============D=======X==I==========X=XX=XX===========
 ```
-Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies (a fact that will be important in step 5).
 
 A simple way of quantifying the genomic distance would be to now count differences in the simplified CIGAR and divide by the length. For our toy example, this is 9 over 60, giving a distance of 0.15. This is similar to the concept of [gap-compressed identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity)<sup>[2](#identity)</sup>.
 
