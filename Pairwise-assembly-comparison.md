@@ -71,6 +71,8 @@ Using these per-window difference counts, Verticall can build a discrete distrib
 differences per window
 ```
 
+While our toy example contains only a single alignment, most real assembly pairs will produce many alignments, and a single distribution is built using all alignment (not a separate distribution for each alignment).
+
 
 ## Step 3: smooth and partition the distribution
 
