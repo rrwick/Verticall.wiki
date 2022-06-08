@@ -8,19 +8,19 @@ The steps below describe the process carried out by [[Verticall pairwise]] for e
 
 Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This produces a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that describes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
 
-Verticall then expands the CIGARs to make them easier to work with. As a toy example, the CIGAR `10=1X8=2D7=1I9=2X1=1X2=2X12=` would expand to:
+Verticall then expands the CIGARs to make them easier to work with. As a toy example, the CIGAR `10=1X9=3D8=1I10=2X1=1X2=2X12=` would expand to:
 ```
-==========X========DD=======I=========XX=X==XX============
+==========X=========DDD========I==========XX=X==XX============
 ```
 
 Verticall then compresses the indels, effectively treating each indel as a single difference, regardless of size:
 ```
-==========X========D=======I=========XX=X==XX============
+==========X=========D========I==========XX=X==XX============
 ```
 
 Or if the user supplied the `--ignore_indels` option, Verticall removes all indels from the CIGAR:
 ```
-==========X========================XX=X==XX============
+==========X===========================XX=X==XX============
 ```
 
 Each position of these expanded CIGAR strings can be mapped back onto the two assemblies, a fact that will be important in step 5.
@@ -31,6 +31,23 @@ Each position of these expanded CIGAR strings can be mapped back onto the two as
 
 Using a sliding window over the alignments, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies, depending on where the in alignments you look.
 
+```
+  ==========X=========D========I==========XX=X==XX============
+0:----------        2:----------        5:----------
+     1:----------        1:----------        2:----------
+          1:----------        0:----------        0:----------
+               1:----------        3:----------
+
+```
+
+```
+  |
+| |
+| | |
+| | | |   |
+-----------
+0 1 2 3 4 5
+```
 
 
 ## Step 3: Smooth the distribution
