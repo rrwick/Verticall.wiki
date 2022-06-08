@@ -6,7 +6,7 @@ The steps below describe the process carried out by [[Verticall pairwise]] for a
 
 ## Step 1: align the assemblies
 
-Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This produces a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that includes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
+Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This gives a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that includes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
 
 For our toy example, let's pretend that minimap2 makes a single alignment with a CIGAR of `6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=`.
 
