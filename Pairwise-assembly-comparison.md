@@ -1,10 +1,12 @@
+This page describes in detail the logic behind by the [[Verticall pairwise]] command.
+
 While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise comparisons are at the core of its analysis. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
 
 
 
 ## Toy example
 
-The steps below describe the process carried out by [[Verticall pairwise]] for a pair of assemblies, using this toy example to illustrate the process:
+This page uses this highly simplifief toy example to illustrate the process:
 ```
 assembly A: ACTCTCAGCGGAACTGCCGCTATGCTTTACACATACCGTAGGACGTAGGTGGGCCGATCTATCGCAGAA
 assembly B: TGGTCTCAGAGGAACTGCCGCTATTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
@@ -106,7 +108,7 @@ Verticall then partitions the distribution into three categories: vertical (conf
   ──────────────────
    0  1  2  3  4  5
   ┗━━━━━━━┛   ┗━━━━┛
-  vertical  horizontal
+  vertical   horizontal
 
            ┗━┛
         ambiguous
