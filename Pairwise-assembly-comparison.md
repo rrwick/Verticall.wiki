@@ -19,16 +19,17 @@ See the illustrated example pages ([[1|Illustrated example 1]], [[2|Illustrated 
 
 ## Step 1: align the assemblies
 
-Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This gives a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that includes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
-
-For our toy example, we only get a single alignment:
+Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). For our toy example, we only get a single alignment:
 ```
  ACTCTCAGCGGAACTGCCGCTATGCTTTACACATA-CCGTAGGACGTAGGTGGGCCGATCTATCGCAGAA
    |||||| |||||||||||||   ||||||| || |||||||||| |  |  |||||||||||
 TGGTCTCAGAGGAACTGCCGCTA---TTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
 ```
 
-The most important part of this alignment for Verticall is the CIGAR: `6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=`. Most of the operations described on this page work on CIGARs, with the actual sequences only returning in [Step 5](#step-5-paint-the-contigs).
+Each alignment has a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) that describes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`). Most of the operations described on this page work on CIGARs, with the actual sequences only returning in [Step 5](#step-5-paint-the-contigs). In our toy example, the CIGAR string looks like this:
+```
+6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=
+```
 
 Verticall then expands the CIGARs to make them easier to work with:
 ```
