@@ -41,12 +41,12 @@ Using a sliding window over the alignments, Verticall builds a distance distribu
 ```
 
 ```
-  |
-| |
-| | |
-| | | |   |
------------
-0 1 2 3 4 5
+                           ┃
+                        ┃  ┃
+                        ┃  ┃  ┃
+                        ┃  ┃  ┃  ┃     ┃
+                        ────────────────
+differences per window: 0  1  2  3  4  5
 ```
 
 
@@ -54,12 +54,42 @@ Using a sliding window over the alignments, Verticall builds a distance distribu
 
 Verticall then smooths the distance distribution, identifies peaks and partitions it into vertical and horizontal regions.
 
+```
+                           ┃
+                        ┃  ┃
+                        ┃  ┃  ┃
+                        ┃  ┃  ┃  ┃     ┃
+                        ────────────────
+differences per window: 0  1  2  3  4  5
+                       ┗━━━━━━━━━━┛
+                       peak 1 (91%)   ┗━┛
+                                   peak 2 (9%)
+```
+
+```
+                           ┃
+                        ┃  ┃
+                        ┃  ┃  ┃
+                        ┃  ┃  ┃  ┃     ┃
+                        ────────────────
+differences per window: 0  1  2  3  4  5 
+                       ┗━━━━━━━━━━┛
+                         vertical     ┗━┛
+                                   horizontal
+```
 
 
 ## Step 4: Paint the alignments
 
 The thresholds determined from the distribution are then used to 'paint' the alignments as either vertical or horizontal.
 
+```
+     CIGAR: ==========X=========D========I==========XX=X==XX============
+  vertical: VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV          VVVVVVVVVV
+horizontal:                                         HHHHHHHHHH
+```
+
+Mean vertical distance: 
 
 
 ## Step 5: Paint the contigs
