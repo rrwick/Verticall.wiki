@@ -8,21 +8,21 @@ The steps below describe the process carried out by [[Verticall pairwise]] for a
 
 Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This produces a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that includes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
 
-For our toy example, let's pretend that minimap2 makes a single alignment with a CIGAR of `6= 1X 13= 3D 8= 1I 12= 1X 1= 2X 1= 1X 1= 1X 10=` (spaces added here to improve readability).
+For our toy example, let's pretend that minimap2 makes a single alignment with a CIGAR of `6= 1X 13= 3D 7= 1X 2= 1I 10= 1X 1= 2X 1= 2X 11=` (spaces added here to improve readability).
 
 Verticall then expands the CIGARs to make them easier to work with:
 ```
-======X=============DDD========I============X=XX=X=X========== (expanded CIGAR)
+======X=============DDD=======X==I==========X=XX=XX=========== (expanded CIGAR)
 ```
 
 And then it compresses the indels, effectively treating each indel as a single difference regardless of size:
 ```
-======X=============D========I============X=XX=X=X========== (simplified CIGAR)
+======X=============D=======X==I==========X=XX=XX=========== (simplified CIGAR)
 ```
 
 Or if the user supplied the `--ignore_indels` option, Verticall removes all indels from the CIGAR (useful for when you want to only consider SNPs or you don't trust indels in your assembly):
 ```
-======X=================================X=XX=X=X========== (simplified CIGAR, no indels)
+======X====================X============X=XX=XX=========== (simplified CIGAR, no indels)
 ```
 
 The alignments' simplified CIGARs are what will be used in the following step. Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies, a fact that will be important in step 5.
@@ -35,10 +35,10 @@ Using a sliding window over the simplified CIGARs, Verticall builds a distance d
 
 Here is our toy example using a window size of 12 and a window step of 4, resulting in 13 windows. The numbers next to each window give the difference count in that window:
 ```
-  ======X=============D========I============X=XX=X=X==========
-1:━━━━━━━━━━━━      2:━━━━━━━━━━━━      5:━━━━━━━━━━━━
-    1:━━━━━━━━━━━━      1:━━━━━━━━━━━━      4:━━━━━━━━━━━━
-        0:━━━━━━━━━━━━      1:━━━━━━━━━━━━      1:━━━━━━━━━━━━
+  ======X=============D=======X==I==========X=XX=XX===========
+1:━━━━━━━━━━━━      3:━━━━━━━━━━━━      5:━━━━━━━━━━━━
+    1:━━━━━━━━━━━━      2:━━━━━━━━━━━━      4:━━━━━━━━━━━━
+        0:━━━━━━━━━━━━      2:━━━━━━━━━━━━      1:━━━━━━━━━━━━
             1:━━━━━━━━━━━━      1:━━━━━━━━━━━━
                 1:━━━━━━━━━━━━      4:━━━━━━━━━━━━
 ```
@@ -48,11 +48,9 @@ Using these per-window difference counts, Verticall can build a discrete distrib
       ┃
       ┃
       ┃
-      ┃
-      ┃
-      ┃
-      ┃        ┃
-   ┃  ┃  ┃     ┃  ┃
+      ┃  
+      ┃  ┃     ┃
+   ┃  ┃  ┃  ┃  ┃  ┃
   ──────────────────
    0  1  2  3  4  5
 differences per window
@@ -67,27 +65,25 @@ Verticall then smooths the distance distribution, identifies peaks and partition
       ┃
       ┃
       ┃
-      ┃
-      ┃
-      ┃
-      ┃        ┃
-   ┃  ┃  ┃     ┃  ┃
+      ┃  
+      ┃  ┃     ┃
+   ┃  ┃  ┃  ┃  ┃  ┃
   ──────────────────
    0  1  2  3  4  5
-  ┗━━━━━━━┛   ┗━━━━┛
-   peak 1     peak 2
-   (77%)      (23%)
+  ┗━━━━━━━━━━┛
+    peak 1
+    (77%)  ┗━━━━━━━┛
+             peak 2
+             (31%)
 ```
 
 ```
       ┃
       ┃
       ┃
-      ┃
-      ┃
-      ┃
-      ┃        ┃
-   ┃  ┃  ┃     ┃  ┃
+      ┃  
+      ┃  ┃     ┃
+   ┃  ┃  ┃  ┃  ┃  ┃
   ──────────────────
    0  1  2  3  4  5
   ┗━━━━━━━┛   ┗━━━━┛
@@ -103,11 +99,11 @@ Verticall then smooths the distance distribution, identifies peaks and partition
 The thresholds determined from the distribution are then used to 'paint' the alignments as either vertical or horizontal.
 
 ```
-======X=============D========I============X=XX=X=X==========
-VVVVVVVV                VVVV                HHHH
+======X=============D=======X==I==========X=XX=XX===========
+VVVVVVVV                AAAA                HHHH
         VVVV                VVVV                HHHH
             VVVV                VVVV                VVVVVVVV
-                VVVV                VVVV    
+                VVVV                VVVV
                     VVVV                HHHH
 ```
 
@@ -120,7 +116,7 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV            VVVVVVVV
 
 There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance'.
 
-For our toy example: (3 differences in vertical regions) / (50 total vertical positions) = 0.06
+For our toy example: (3 differences in vertical regions) / (48 total vertical positions) = 0.0625
 
 
 ## Step 5: paint the contigs
