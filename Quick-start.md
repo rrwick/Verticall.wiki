@@ -14,7 +14,7 @@ Take a look at their wiki pages for a more detailed discussion of each approach.
   * `verticall pairwise -i assembly_dir -o verticall.tsv`
 * Step 2: produce a [PHYLIP distance matrix](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix) with [[Verticall matrix]]:
   * `verticall matrix -i verticall.tsv -o verticall.phylip`
-* Step 3: build a tree with using a distance-based algorithm such as [FastME](http://www.atgc-montpellier.fr/fastme/).
+* Step 3: use a [[distance-based algorithm|Distance-based tree methods]] to build a tree using the matrix.
 
 
 
@@ -24,7 +24,7 @@ Take a look at their wiki pages for a more detailed discussion of each approach.
   * A reference sequence in FASTA format.
   * A whole-genome pseudo-alignment in FASTA format.
 * Step 1: perform pairwise comparisons of each assembly to the reference with [[Verticall pairwise]]:
-  * `verticall pairwise -i assembly_dir -o verticall.tsv -r Reference.fasta`
-* Step 2: mask horizontal regions using [[Verticall mask]]:
+  * `verticall pairwise -i assembly_dir -o verticall.tsv -r reference.fasta`
+* Step 2: mask horizontal regions and unaligned regions in the pseudo-alignment using [[Verticall mask]]:
   * `verticall mask -i verticall.tsv -a alignment.fasta -o masked_alignment.fasta`
-* Step 3: build a tree with using an ML algorithm such as [RAxML-NG](https://github.com/amkozlov/raxml-ng).
+* Step 3: build a tree with using an ML algorithm such as [IQ-TREE](http://www.iqtree.org/) or [RAxML-NG](https://github.com/amkozlov/raxml-ng).
