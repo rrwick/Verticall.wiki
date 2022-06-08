@@ -4,7 +4,7 @@ The steps below describe the process carried out by [[Verticall pairwise]] for a
 
 
 
-## Step 1: Align the assemblies
+## Step 1: align the assemblies
 
 Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This produces a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that includes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
 
@@ -12,76 +12,79 @@ For our toy example, let's pretend that minimap2 makes a single alignment with a
 
 Verticall then expands the CIGARs to make them easier to work with:
 ```
-expanded CIGAR: ==========X=========DDD========I==========XX=X==XX============
+==========X=========DDD========I==========XX=X==XX============ (expanded CIGAR)
 ```
 
 And then it compresses the indels, effectively treating each indel as a single difference regardless of size:
 ```
-simplified (compressed-indel) CIGAR: ==========X=========D========I==========XX=X==XX============
+==========X=========D========I==========XX=X==XX============ (simplified CIGAR)
 ```
 
-Or if the user supplied the `--ignore_indels` option, Verticall removes all indels from the CIGAR:
+Or if the user supplied the `--ignore_indels` option, Verticall removes all indels from the CIGAR (useful for when you want to only consider SNPs or you don't trust indels in your assembly):
 ```
-==========X===========================XX=X==XX============
+==========X===========================XX=X==XX============ (simplified CIGAR, no indels)
 ```
 
-Each position of these expanded CIGAR strings can be mapped back onto the two assemblies, a fact that will be important in step 5.
+The alignments' simplified CIGARs are what will be used in the following step. Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies, a fact that will be important in step 5.
 
 
 
-## Step 2: Build a distance distribution
+## Step 2: build a distance distribution
 
-Using a sliding window over the alignment CIGARs, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies, depending on where the in alignments you look.
+Using a sliding window over the simplified CIGARs, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies, depending on where the in alignments you look.
 
+Here is our toy example using a window size of 10 and a window step of 5, resulting in 11 windows. The numbers next to each window give the difference count in that window:
 ```
   ==========X=========D========I==========XX=X==XX============
-0:----------        2:----------        5:----------
-     1:----------        1:----------        2:----------
-          1:----------        0:----------        0:----------
-               1:----------        3:----------
+0:━━━━━━━━━━        2:━━━━━━━━━━        5:━━━━━━━━━━
+     1:━━━━━━━━━━        1:━━━━━━━━━━        2:━━━━━━━━━━
+          1:━━━━━━━━━━        0:━━━━━━━━━━        0:━━━━━━━━━━
+               1:━━━━━━━━━━        3:━━━━━━━━━━
 
 ```
 
+Using these per-window difference counts, Verticall can built a discrete distribution:
 ```
-                           ┃
-                        ┃  ┃
-                        ┃  ┃  ┃
-                        ┃  ┃  ┃  ┃     ┃
-                        ────────────────
-differences per window: 0  1  2  3  4  5
+      ┃
+   ┃  ┃
+   ┃  ┃  ┃
+   ┃  ┃  ┃  ┃     ┃
+  ──────────────────
+   0  1  2  3  4  5
+differences per window
 ```
 
 
-## Step 3: Smooth the distribution
+## Step 3: smooth the distribution
 
 Verticall then smooths the distance distribution, identifies peaks and partitions it into vertical and horizontal regions.
 
 ```
-                           ┃
-                        ┃  ┃
-                        ┃  ┃  ┃
-                        ┃  ┃  ┃  ┃     ┃
-                        ────────────────
-differences per window: 0  1  2  3  4  5
-                       ┗━━━━━━━━━━┛
-                       peak 1 (91%)   ┗━┛
-                                   peak 2 (9%)
+      ┃
+   ┃  ┃
+   ┃  ┃  ┃
+   ┃  ┃  ┃  ┃     ┃
+  ──────────────────
+   0  1  2  3  4  5
+  ┗━━━━━━━━━━┛
+  peak 1 (91%)   ┗━┛
+             peak 2 (9%)
 ```
 
 ```
-                           ┃
-                        ┃  ┃
-                        ┃  ┃  ┃
-                        ┃  ┃  ┃  ┃     ┃
-                        ────────────────
-differences per window: 0  1  2  3  4  5 
-                       ┗━━━━━━━━━━┛
-                         vertical     ┗━┛
-                                   horizontal
+      ┃
+   ┃  ┃
+   ┃  ┃  ┃
+   ┃  ┃  ┃  ┃     ┃
+  ──────────────────
+   0  1  2  3  4  5
+  ┗━━━━━━━━━━┛
+    vertical     ┗━┛
+              horizontal
 ```
 
 
-## Step 4: Paint the alignments
+## Step 4: paint the alignments
 
 The thresholds determined from the distribution are then used to 'paint' the alignments as either vertical or horizontal.
 
@@ -96,7 +99,7 @@ There are a number of different ways one can extract a distance value from this 
 For our toy example: (3 differences in vertical regions) / (50 total vertical positions) = 0.06
 
 
-## Step 5: Paint the contigs
+## Step 5: paint the contigs
 
 The 'paint' is then transferred back onto the contigs, so each region is classified as either vertical, horizontal or unaligned.
 
