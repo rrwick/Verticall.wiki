@@ -3,7 +3,7 @@ While Verticall is typically run on a group of assemblies (see [[Distance tree w
 The main steps involved in each pairwise comparison are:
 1. [[Aligning the assemblies]]. Verticall first produces a set of alignments between homologous sequences in the two assemblies.
 2. [[Building a distance distribution]]. Using a sliding window over the alignments, Verticall builds a distance distribution, i.e. a distribution of the genomic distance between the assemblies, depending on where the in alignments you look.
-3. [[Smoothing the distance distribution]]. Verticall then smooths the distance distribution, identifies peaks and partitions it into vertical and horizontal regions.
+3. [[Smoothing the distribution]]. Verticall then smooths the distance distribution, identifies peaks and partitions it into vertical and horizontal regions.
 4. [[Painting the alignments]]. The thresholds determined from the distribution are then used to 'paint' the alignments as either vertical or horizontal.
 5. [[Painting the contigs]]. The 'paint' is then transferred back onto the contigs, so each region is classified as either vertical, horizontal or unaligned.
 
