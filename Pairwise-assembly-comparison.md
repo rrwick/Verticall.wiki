@@ -150,7 +150,7 @@ Now that each difference-count has a classification, we can apply those to our s
                 1:VVVVVVVVVVVV      4:HHHHHHHHHHHH
 ```
 
-To simplify things, it is easier to consider windows which have been shrunk such that they are non-overlapping:
+To simplify things, it is easier to consider windows which have been trimmed so they are non-overlapping:
 ```
   ======X=============D=======X==I==========X=XX=XX===========
   VVVVVVVV                AAAA                HHHH
@@ -160,12 +160,10 @@ To simplify things, it is easier to consider windows which have been shrunk such
                       VVVV                HHHH
 ```
 
-So these window classifications can be 'painted' onto the CIGAR:
+Now these window classifications can be 'painted' onto the CIGAR:
 ```
   ======X=============D=======X==I==========X=XX=XX===========
-  VVVVVVVVVVVVVVVVVVVVVVVV    VVVVVVVVVVVV            VVVVVVVV
-                          AAAA            HHHHHHHHHHHH
-
+  VVVVVVVVVVVVVVVVVVVVVVVVAAAAVVVVVVVVVVVVHHHHHHHHHHHHVVVVVVVV
 ```
 
 Ambiguous regions are then resolved based on their neighbours:
@@ -177,12 +175,10 @@ Ambiguous regions are then resolved based on their neighbours:
 For our toy example, the ambiguous region resolves to vertical:
 ```
   ======X=============D=======X==I==========X=XX=XX===========
-  VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV            VVVVVVVV
-                                          HHHHHHHHHHHH
-
+  VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVHHHHHHHHHHHHVVVVVVVV
 ```
 
-There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance'. For our toy example: (4 differences in vertical regions) / (48 total vertical positions) = 0.0833
+There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance': the number of differences in vertical regions over the total number of vertical positions. For our toy example this is: 4 / 48 = 0.0833
 
 If we are only interested in the distance between assemblies (e.g. for the [[Distance tree workflow]]), then we are finished! However, if we are interested in which regions of the assemblies are vertical or horizontal, then there is one more step...
 
