@@ -16,7 +16,6 @@
   * [[Illustrated example 1]]
   * [[Illustrated example 2]]
   * [[Illustrated example 3]]
-  * [[Distribution smoothing]]
   * [[Columns in pairwise TSV file]]
   * [[Primary vs secondary results]]
   * [[Distance metrics]]
