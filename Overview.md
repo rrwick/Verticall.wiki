@@ -75,7 +75,7 @@ differences per window
 
 ## Step 3: smooth and partition the distribution
 
-For our toy example, the distribution works as-is and doesn't require smoothing. But for real cases, there is often a fair bit of noise in the distribution, and so it is smoothed at this point. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for how this looks and the [[Effect of smoothing factor]] for a more detailed explanation.
+For our toy example, the distribution works as-is and doesn't require smoothing. But for real cases, there is often a fair bit of noise in the distribution, and so it is smoothed at this point. See the illustrated examples ([[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]) for how this looks and the [[Effect of smoothing factor]] page for a more detailed explanation.
 
 Verticall then identifies peaks in the smoothed distribution by starting at local maxima (2 in our toy example) and broadening them to the local minima:
 ```
