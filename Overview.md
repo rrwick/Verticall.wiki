@@ -93,23 +93,27 @@ Verticall then partitions the distribution into three categories: vertical (conf
            ┗━┛
         ambiguous
 ```
-The specific rules for partitioning the smoothed distribution are as follows:
+
+While our toy example only has a horizontal partition to the right of the most-massive peak (i.e. too many differences), Verticall can also define horizontal partitions to the left (i.e. too few differences).
+
+The exact rules for partitioning the smoothed distribution are as follows:
 * Set 'high' and 'very-high' thresholds (_t_<sub>high</sub> and _t_<sub>v-high</sub>) to the right of the most-massive peak:
   * Starting at the local maximum in the most-massive peak (_max_<sub>peak</sub>), find the local minimum to the right (_min_<sub>right</sub>) and the local maximum to the right of that (_max_<sub>right</sub>).
   * _t_<sub>high</sub> is halfway between the peak and the minimum to the right: (_max_<sub>peak</sub> + _min_<sub>right</sub>) / 2
   * _t_<sub>v-high</sub> is halfway between the minimum to the right and the maximum to the right: (_min_<sub>right</sub> + _max_<sub>right</sub>) / 2
-  * If there is no _min_<sub>right</sub> value (i.e. the distribution decreases to zero on the right), then _t_<sub>high</sub> and _t_<sub>v-high</sub> are set to ∞.
+  * If there is no _min_<sub>right</sub> (i.e. the distribution decreases to zero on the right), then _t_<sub>high</sub> and _t_<sub>v-high</sub> are set to ∞.
 * Set 'low' and 'very-low' thresholds (_t_<sub>low</sub> and _t_<sub>v-low</sub>) to the left of the most-massive peak:
   * Starting at the local maximum in the most-massive peak (_max_<sub>peak</sub>), find the local minimum to the left (_min_<sub>left</sub>) and the local maximum to the left of that (_max_<sub>left</sub>).
   * t<sub>low</sub> is halfway between the peak and the minimum to the left: (_max_<sub>peak</sub> + _min_<sub>left</sub>) / 2
   * t<sub>v-low</sub> is halfway between the minimum to the left and the maximum to the left: (_min_<sub>left</sub> + _max_<sub>left</sub>) / 2
-  * If there is no _min_<sub>left</sub> value (i.e. the distribution decreases to zero on the left), then _t_<sub>low</sub> and _t_<sub>v-low</sub> are set to -∞.
-* Each distance-count (_d_) in the distribution is then labelled:
+  * If there is no _min_<sub>left</sub> (i.e. the distribution decreases to zero on the left), then _t_<sub>low</sub> and _t_<sub>v-low</sub> are set to -∞.
+* Each difference-count (_d_) in the distribution is then labelled:
   * Horizontal: _d_ < _t_<sub>v-low</sub>
   * Ambiguous: _t_<sub>v-low</sub> ≤ _d_ < _t_<sub>low</sub>
   * Vertical: _t_<sub>low</sub> ≤ _d_ ≤ _t_<sub>high</sub>
   * Ambiguous: _t_<sub>high</sub> < _d_ ≤ _t_<sub>v-high</sub>
   * Horizontal: _t_<sub>v-high</sub> < _d_
+
 
 
 ## Step 4: paint the alignments
