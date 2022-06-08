@@ -8,24 +8,29 @@ The steps below describe the process carried out by [[Verticall pairwise]] for a
 
 Verticall first produces a set of alignments between homologous sequences in the two assemblies using [minimap2](https://github.com/lh3/minimap2). This produces a [CIGAR string](https://samtools.github.io/hts-specs/SAMv1.pdf) for each alignment that includes matches (`=`), mismatches (`X`), insertions (`I`) and deletions (`D`).
 
-For our toy example, let's pretend that minimap2 makes a single alignment with a CIGAR of `6= 1X 13= 3D 7= 1X 2= 1I 10= 1X 1= 2X 1= 2X 11=` (spaces added here to improve readability).
+For our toy example, let's pretend that minimap2 makes a single alignment with a CIGAR of `6=1X13=3D7=1X2=1I10=1X1=2X1=2X11=`.
 
 Verticall then expands the CIGARs to make them easier to work with:
 ```
 ======X=============DDD=======X==I==========X=XX=XX=========== (expanded CIGAR)
 ```
 
-And then it compresses the indels, effectively treating each indel as a single difference regardless of size:
+And it compresses the indels, effectively treating each indel as a single difference regardless of size:
 ```
 ======X=============D=======X==I==========X=XX=XX=========== (simplified CIGAR)
 ```
+(If you use the `--ignore_indels` option, Verticall will remove all indels from the CIGAR – useful for when you want to consider only SNVs or you don't trust indels in your assembly.)
 
-Or if the user supplied the `--ignore_indels` option, Verticall removes all indels from the CIGAR (useful for when you want to only consider SNPs or you don't trust indels in your assembly):
-```
-======X====================X============X=XX=XX=========== (simplified CIGAR, no indels)
-```
+A simple way of quantifying the genomic distance would be to now count differences and divide by the CIGAR length. For our toy example, this is 9 over 60, giving a distance of 0.15. This is similar to the concept of [gap-compressed identity](https://lh3.github.io/2018/11/25/on-the-definition-of-sequence-identity), where you count the matches instead of differences.
 
-The alignments' simplified CIGARs are what will be used in the following step. Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies, a fact that will be important in step 5.
+You can 
+
+
+
+
+
+
+Note that each position of a simplified CIGAR can be mapped back onto the contigs of the two assemblies, a fact that will be important in step 5.
 
 
 
@@ -108,7 +113,7 @@ VVVVVVVV                AAAA                HHHH
 ```
 
 ```
-======X=============D========I============X=XX=X=X==========
+======X=============D=======X==I==========X=XX=XX===========
 VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV            VVVVVVVV
                                         HHHHHHHHHHHH
 
@@ -116,7 +121,7 @@ VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV            VVVVVVVV
 
 There are a number of different ways one can extract a distance value from this process – see [[Distance metrics]] for a full description. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance'.
 
-For our toy example: (3 differences in vertical regions) / (48 total vertical positions) = 0.0625
+For our toy example: (4 differences in vertical regions) / (48 total vertical positions) = 0.0833
 
 
 ## Step 5: paint the contigs
