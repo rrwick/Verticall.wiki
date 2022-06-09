@@ -13,9 +13,9 @@
   * [[Verticall repair]]
 * Implementation details
   * [[Pairwise assembly comparison]]
-  * [[Illustrated example 1]]
-  * [[Illustrated example 2]]
-  * [[Illustrated example 3]]
+    * [[Illustrated example 1]]
+    * [[Illustrated example 2]]
+    * [[Illustrated example 3]]
   * [[Columns in pairwise TSV file]]
   * [[Primary vs secondary results]]
   * [[Distance metrics]]
