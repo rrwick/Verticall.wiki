@@ -1,0 +1,7 @@
+This page illustrates the [[Verticall pairwise]] process using a real pair of assemblies:
+* [INF208](https://www.ncbi.nlm.nih.gov/biosample/SAMEA3357147): a _Klebsiella variicola_ isolate
+* [KSB1_8D](https://www.ncbi.nlm.nih.gov/biosample/SAMEA3357320): a _Klebsiella variicola_ isolate where some parts of the genome have been replaced by _Klebsiella pneumoniae_ sequence
+
+_Klebsiella_ genomes engage in a lot of homologous recombination, even across species boundaries, making them a good genus to use in Verticall demonstrations!
+
+The plots shown on this page are edited versions of the plots made by the [[Verticall view]] command.
