@@ -27,7 +27,7 @@ This produces 126 alignments in total, but after a culling some redundant ones (
 
 ## Initial distribution
 
-Verticall automatically chose a window size of 9100 bp, and using a step of 91 bp, this resulted in a total of 50002 windows. Counting the number of differences in each of these windows produced this distribution:
+Verticall automatically chose a window size of 9000 bp, and using a step of 90 bp, this resulted in a total of 50601 windows. Counting the number of differences in each of these windows produced this distribution:
 
 
 
