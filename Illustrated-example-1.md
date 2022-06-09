@@ -20,7 +20,7 @@ Verticall executed these commands to generate the alignments:
 minimap2 -k15 -w10 -d KSB1_8D.mmi KSB1_8D.fasta
 minimap2 -c -t 1 --eqx -x asm20 KSB1_8D.mmi INF208.fasta
 ```
-This produces 126 alignments in total, but after a culling some redundant ones (e.g. a lower-scoring alignment that overlaps with a higher-scoring alignment), this was reduced to 74 alignments used by Verticall:
+This produces 126 raw alignments in total, but Verticall culls redundant ones (e.g. a lower-scoring alignment that overlaps with a higher-scoring alignment) resulting in 74 used alignments:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_alignments-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_alignments.png" alt="Example 1 alignments" width="90%"></picture></p>
 
 
