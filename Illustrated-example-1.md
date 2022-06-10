@@ -52,7 +52,7 @@ Verticall then partitions the distribution into three categories: vertical (blue
 
 See the [[Pairwise assembly comparison]] page for a description of the values (e.g. _max_<sub>peak</sub>, _t_<sub>v-low</sub>, etc.) shown in this plot.
 
-You can see that for this assembly pair, there is a local maximum above and below the most-massive peak. So Verticall has labelled some regions of the alignments horizontal because they are too divergent (right side of the distribution) and other regions as horizontal because they are too close (left side of the distribution).
+You can see that for this assembly pair, there is a local maximum to the right of the most-massive peak and another to the left. So Verticall has labelled some regions of the alignments horizontal because they are too divergent (right side of the distribution) and other regions as horizontal because they are too close (left side of the distribution).
 
 
 
