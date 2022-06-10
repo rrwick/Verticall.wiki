@@ -44,7 +44,8 @@ You can do this in [[Verticall view]] with the `--sqrt_distance` option. Just re
 
 In its raw state, the distribution is noisy and has 286 local maxima! This won't do, so Verticall smooths the distribution:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_smoothed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_smoothed.png" alt="Example 1 distribution smoothed" width="70%"></picture></p>
-Now there are only 3 local maxima – much better!
+
+The smoothed distribution has only three local maxima – much better!
 
 
 ## Partitioned distribution
