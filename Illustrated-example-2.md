@@ -12,6 +12,8 @@ Also, while I went into lots of detail in [[Illustrated example 1]], I'll keep t
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_2_distribution-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_2_distribution.png" alt="Example 2 distribution" width="70%"></picture></p>
 
+Note the square-root transform on the x-axis. So while the right peak looks roughly twice as massive as the left peak, it's actually more than seven times as massive, because its bars are more densely packed.
+
 
 
 ## Painted alignments
