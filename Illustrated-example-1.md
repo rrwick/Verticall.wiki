@@ -30,42 +30,56 @@ This produces 126 raw alignments in total, but Verticall culls redundant ones (e
 Verticall automatically chose a window size of 9000 bp and a step of 90 bp, resulting in a total of 50601 windows. Counting the number of differences in each of these windows produced this distribution:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution.png" alt="Example 1 distribution" width="70%"></picture></p>
 
-While this might superficially look like a histogram of continuous data, it's not! It's a discrete distribution of difference counts per 9000 bp window: 0/9000, 1/9000, 2/9000, etc. Zooming in reveals that this more clearly:
+While this might superficially look like a histogram of continuous data, it's not! It's a discrete distribution of difference counts per 9000 bp window: 0/9000, 1/9000, 2/9000, etc. Zooming in reveals the discreteness more clearly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_zoomed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_zoomed.png" alt="Example 1 distribution zoomed" width="70%"></picture></p>
 
-I often find this distributions a bit easier to view using a square-root transformation on the x-axis:
+I often find these distributions a bit easier to view using a square-root transformation on the x-axis:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_sqrt-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_sqrt.png" alt="Example 1 distribution sqrt" width="70%"></picture></p>
 
-You can do this in [[Verticall view]] with the `--sqrt_distance` option. Just remember that this means bars of the distribution are more densely packed as you go to the right, so the distribution has more mass on the right than it might appear.
+You can do this in [[Verticall view]] with the `--sqrt_distance` option. Just remember this transformation means spacing between bars shrinks as you go to the right, so the distribution has more mass on the right than it might appear.
 
 
 
 ## Smoothed distribution
 
+In its raw state, the distribution is noisy and has 286 local maxima! This won't do, so Verticall smooths the distribution:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_smoothed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_smoothed.png" alt="Example 1 distribution smoothed" width="70%"></picture></p>
-
+Now there are only 3 local maxima – much better!
 
 
 ## Partitioned distribution
 
+Verticall then partitions the distribution into three categories: vertical (blue), horizontal (red) and ambiguous (grey):
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_partitioned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_partitioned.png" alt="Example 1 distribution partitioned" width="70%"></picture></p>
+
+See the [[Pairwise assembly comparison]] page for a description of the values (e.g. _max_<sub>peak</sub>, _t_<sub>v-low</sub>, etc.) shown in this plot.
+
+You can see that for this assembly pair, there is a local maximum above and below the most-massive peak. So Verticall has labelled some regions of the alignments horizontal because they are too divergent (right side of the distribution) and other regions as horizontal because they are too close (left side of the distribution).
 
 
 
 ## Painted alignments
 
+Now that each difference-count-per-window value has been assigned a category, we can 'paint' these onto the alignments. This plot shows all 74 alignments (arranged left-to-right in order of decreasing size). The y-axis of this plot corresponds to the x-axis of the distributions shown above, and the squiggly line shows the genomic distance in the sliding windows. The categories (vertical, horizontal and ambiguous) are used to the colour the background:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_alignments_with_amb-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_alignments_with_amb.png" alt="Example 1 painted alignments with ambiguous" width="100%"></picture></p>
 
-
+Verticall then resolves the ambiguous regions based on the neighbouring regions, resulting in this cleaner plot with only two categories (vertical and horizontal):
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_alignments-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_alignments.png" alt="Example 1 painted alignments" width="100%"></picture></p>
 
-
+This resolution can also be applied back to the distribution, i.e. the ambiguous regions can be be divided up between vertical and horizontal:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_resolved-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_resolved.png" alt="Example 1 distribution resolved" width="70%"></picture></p>
 
 
 
 ## Painted contigs
 
+Finally, Verticall transfers this 'paint' back onto the assemblies' contigs.
+
+Here is INF208, the first assembly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_contigs_INF208-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_contigs_INF208.png" alt="Example 1 painted contigs INF208" width="100%"></picture></p>
 
+And here is KSB1_8D, the first assembly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_contigs_KSB1_8D-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_contigs_KSB1_8D.png" alt="Example 1 painted contigs KSB1_8D" width="100%"></picture></p>
+
+Note that while the painted alignments had only two categories (vertical and horizontal), the painted contigs have a third category, unaligned, for regions that did not align to the other assembly.
+
