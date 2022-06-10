@@ -8,10 +8,6 @@ Also, while I went into lots of detail in [[Illustrated example 1]], I'll keep t
 
 
 
-## Alignments
-
-
-
 ## Distribution
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_2_distribution-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_2_distribution.png" alt="Example 2 distribution" width="70%"></picture></p>
