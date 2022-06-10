@@ -58,7 +58,7 @@ You can see that for this assembly pair, there is a local maximum above and belo
 
 ## Painted alignments
 
-Now that each difference-count-per-window value has been assigned a category, we can 'paint' these onto the alignments. This plot shows all 74 alignments (arranged left-to-right in order of decreasing size). The y-axis of this plot corresponds to the x-axis of the distributions shown above (again using a square-root transformation), and the squiggly line shows the genomic distance in the sliding windows. The categories (vertical, horizontal and ambiguous) are used to the colour the background:
+Now that each difference-count-per-window value has been assigned a category, we can 'paint' these onto the alignments. This plot shows all 74 alignments. The y-axis of this plot corresponds to the x-axis of the distributions shown above (again using a square-root transformation), and the squiggly line shows the genomic distance in the sliding windows. The categories (vertical, horizontal and ambiguous) are used to the colour the background:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_alignments_with_amb-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_alignments_with_amb.png" alt="Example 1 painted alignments with ambiguous" width="100%"></picture></p>
 
 Verticall then resolves the ambiguous regions based on the neighbouring regions, resulting in this cleaner plot with only two categories (vertical and horizontal):
