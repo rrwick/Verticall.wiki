@@ -4,7 +4,7 @@ This page illustrates the [[Verticall pairwise]] process using a real pair of as
 
 _Klebsiella_ genomes engage in a lot of homologous recombination, even across species boundaries, making them good to use in Verticall demonstrations!
 
-Both assemblies are completed, which doesn't change how Verticall works (see [[Effect of assembly fragmentation]]) but helps to make for cleaner contig-painting plots.
+Both assemblies are completed, which doesn't change how Verticall works (see [[Effect of assembly fragmentation]]) but helps to make for cleaner [painted-contig plots](#painted-contigs).
 
 Many of the plots shown on this page are edited versions of the plots made by the [[Verticall view]] command:
 ```
