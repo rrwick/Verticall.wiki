@@ -6,10 +6,7 @@ _Klebsiella_ genomes engage in a lot of homologous recombination, even across sp
 
 Both assemblies are completed, which doesn't change how Verticall works (see [[Effect of assembly fragmentation]]) but helps to make for cleaner [painted-contig plots](#painted-contigs).
 
-Many of the plots shown on this page are edited versions of the plots made by the [[Verticall view]] command:
-```
-verticall view -i assemblies --names Klebsiella_variicola_KSB1_8D,Klebsiella_variicola_INF208
-```
+The plots shown on this page (and the other illustrated example pages) are edited versions of plots made by the [[Verticall view]] command.
 
 
 
