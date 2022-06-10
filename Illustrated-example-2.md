@@ -11,13 +11,7 @@ Also, while I went into lots of detail in [[Illustrated example 1]], I'll keep t
 ## Alignments
 
 
-## Initial distribution
-
-
-## Smoothed distribution
-
-
-## Partitioned distribution
+## Distribution
 
 
 ## Painted alignments
