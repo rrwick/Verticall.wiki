@@ -2,7 +2,7 @@ This page illustrates the [[Verticall pairwise]] process using a real pair of as
 * [INF357](https://www.ncbi.nlm.nih.gov/biosample/SAMEA3357260): a _Klebsiella pneumoniae_ isolate
 * [KSB1_8D](https://www.ncbi.nlm.nih.gov/biosample/SAMEA3357320): a _Klebsiella variicola_ isolate where some parts of the genome have been replaced by _Klebsiella pneumoniae_ sequence
 
-The second assembly (KSB1_8D) was also used in [[Illustrated example 1]]. There is was compared against a _K. variicola_ assembly, so the bulk of its horizontal content was more distant than its vertical content. This example is the opposite: it's compared against a _K. pneumoniae_ assembly, so its horizontal content is closer than its vertical content.
+The second assembly (KSB1_8D) was also used in [[Illustrated example 1]]. There it was compared against a _K. variicola_ assembly, so the bulk of its horizontal content was more distant than its vertical content. This example is the opposite: it's compared against a _K. pneumoniae_ assembly, so its horizontal content is closer than its vertical content.
 
 Also, while I went into lots of detail in [[Illustrated example 1]], I'll keep things a bit briefer here and in subsequent examples.
 
