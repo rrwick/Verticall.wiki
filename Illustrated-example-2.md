@@ -10,9 +10,12 @@ Also, while I went into lots of detail in [[Illustrated example 1]], I'll keep t
 
 ## Distribution
 
+Here is the distance distribution with the smoothing and partitioning shown:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_2_distribution-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_2_distribution.png" alt="Example 2 distribution" width="70%"></picture></p>
 
-Note the square-root transform on the x-axis. So while the right peak looks roughly twice as massive as the left peak, it's actually more than seven times as massive, because its bars are more densely packed.
+Since this distribution doesn't have a local maximum to the right of the main peak, there are no _t_<sub>high</sub> and _t_<sub>v-high</sub> thresholds. This means Verticall isn't considering anything to be horizontal because too much divergence in this pair.
+
+Also note the square-root transform on the x-axis. So while the right peak looks roughly twice as massive as the left peak, it's actually more than seven times as massive, because its bars are more densely packed.
 
 
 
