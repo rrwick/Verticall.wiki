@@ -36,7 +36,7 @@ While this might superficially look like a histogram of continuous data, it's no
 I often find these distributions nicer to view using a square-root transformation on the x-axis:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_sqrt-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_sqrt.png" alt="Example 1 distribution sqrt" width="70%"></picture></p>
 
-You can do this in [[Verticall view]] with the `--sqrt_distance` option. Just remember this transformation means spacing between bars shrinks as you go to the right, so the distribution has more mass on the right than it might appear.
+You can do this in [[Verticall view]] with the `--sqrt_distance` option. Just remember this transformation means the spacing between bars shrinks as you go to the right, so the distribution has more mass on the right than it might appear.
 
 
 
