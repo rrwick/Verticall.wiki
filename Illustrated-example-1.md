@@ -30,7 +30,7 @@ This produces 126 raw alignments in total, but Verticall culls redundant ones (e
 Verticall automatically chose a window size of 9000 bp and a step of 90 bp, resulting in a total of 50601 windows. Counting the number of differences in each of these windows produced this distribution:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution.png" alt="Example 1 distribution" width="70%"></picture></p>
 
-While this might superficially look like a histogram of continuous data, it's not! It's a discrete distribution of difference counts per 9000 bp window: 0/9000, 1/9000, 2/9000, etc. Zooming in reveals the discreteness more clearly:
+While this might superficially look like a histogram of continuous data, it's not! It's a discrete distribution of genomic distance from difference counts per 9000 bp window: 0/9000, 1/9000, 2/9000, etc. Zooming in reveals the discreteness more clearly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_zoomed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_zoomed.png" alt="Example 1 distribution zoomed" width="70%"></picture></p>
 
 I often find these distributions nicer to view using a square-root transformation on the x-axis:
