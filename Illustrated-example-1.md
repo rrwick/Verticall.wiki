@@ -33,7 +33,7 @@ Verticall automatically chose a window size of 9000 bp and a step of 90 bp, resu
 While this might superficially look like a histogram of continuous data, it's not! It's a discrete distribution of difference counts per 9000 bp window: 0/9000, 1/9000, 2/9000, etc. Zooming in reveals the discreteness more clearly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_zoomed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_zoomed.png" alt="Example 1 distribution zoomed" width="70%"></picture></p>
 
-I often find these distributions a bit easier to view using a square-root transformation on the x-axis:
+I often find these distributions nicer to view using a square-root transformation on the x-axis:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_sqrt-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_distribution_sqrt.png" alt="Example 1 distribution sqrt" width="70%"></picture></p>
 
 You can do this in [[Verticall view]] with the `--sqrt_distance` option. Just remember this transformation means spacing between bars shrinks as you go to the right, so the distribution has more mass on the right than it might appear.
@@ -60,7 +60,7 @@ You can see that for this assembly pair, there is a local maximum above and belo
 
 ## Painted alignments
 
-Now that each difference-count-per-window value has been assigned a category, we can 'paint' these onto the alignments. This plot shows all 74 alignments (arranged left-to-right in order of decreasing size). The y-axis of this plot corresponds to the x-axis of the distributions shown above, and the squiggly line shows the genomic distance in the sliding windows. The categories (vertical, horizontal and ambiguous) are used to the colour the background:
+Now that each difference-count-per-window value has been assigned a category, we can 'paint' these onto the alignments. This plot shows all 74 alignments (arranged left-to-right in order of decreasing size). The y-axis of this plot corresponds to the x-axis of the distributions shown above (again using a square-root transformation), and the squiggly line shows the genomic distance in the sliding windows. The categories (vertical, horizontal and ambiguous) are used to the colour the background:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_alignments_with_amb-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_alignments_with_amb.png" alt="Example 1 painted alignments with ambiguous" width="100%"></picture></p>
 
 Verticall then resolves the ambiguous regions based on the neighbouring regions, resulting in this cleaner plot with only two categories (vertical and horizontal):
