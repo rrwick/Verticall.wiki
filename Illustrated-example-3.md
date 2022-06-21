@@ -11,7 +11,8 @@ Unlike in the previous two examples, these are fragmented Illumina-only assembli
 Here is the distance distribution with the smoothing and partitioning shown:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution.png" alt="Example 3 distribution" width="70%"></picture></p>
 
-
+There is horizontal content in this distribution, but you have to zoom way down on the y-axis to see it:
+<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution_zoomed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution_zoomed.png" alt="Example 3 distribution" width="70%"></picture></p>
 
 
 ## Painted alignments
