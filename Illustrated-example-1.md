@@ -76,7 +76,7 @@ Finally, Verticall transfers this 'paint' back onto the assemblies' contigs.
 Here is INF208, the first assembly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_contigs_INF208-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_contigs_INF208.png" alt="Example 1 painted contigs INF208" width="100%"></picture></p>
 
-And here is KSB1_8D, the first assembly:
+And here is KSB1_8D, the second assembly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_contigs_KSB1_8D-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_1_painted_contigs_KSB1_8D.png" alt="Example 1 painted contigs KSB1_8D" width="100%"></picture></p>
 
 Note that while the painted alignments had only two categories (vertical and horizontal), the painted contigs have a third category, unaligned, for regions that did not align to the other assembly.
