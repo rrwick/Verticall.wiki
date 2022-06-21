@@ -2,6 +2,8 @@ This page illustrates the [[Verticall pairwise]] process using a real pair of as
 * [A388](https://www.ncbi.nlm.nih.gov/biosample/SAMEA1466008): an _Acinetobacter baumannii_ isolate from Greece
 * [A83](https://www.ncbi.nlm.nih.gov/biosample/SAMEA1466082): an _Acinetobacter baumannii_ isolate from Australia
 
+Unlike in the previous two examples, these are fragmented Illumina-only assemblies.
+
 
 
 ## Distribution
