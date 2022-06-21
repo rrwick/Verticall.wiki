@@ -12,7 +12,7 @@ Here is the distance distribution with the smoothing and partitioning shown:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution.png" alt="Example 3 distribution" width="70%"></picture></p>
 
 There is horizontal content in this distribution, but you have to zoom way down on the y-axis to see it:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution_zoomed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution_zoomed.png" alt="Example 3 distribution" width="70%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution_zoomed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution_zoomed.png" alt="Example 3 distribution - zoomed" width="70%"></picture></p>
 
 
 ## Painted alignments
@@ -23,11 +23,13 @@ There is horizontal content in this distribution, but you have to zoom way down 
 
 ## Painted contigs
 
-Here is XXXXX, the first assembly:
+Here is A388, the first assembly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_painted_contigs_A388-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_painted_contigs_A388.png" alt="Example 3 painted contigs A388" width="100%"></picture></p>
 
-And here is XXXXX, the second assembly:
+And here is A83, the second assembly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_painted_contigs_A83-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_painted_contigs_A83.png" alt="Example 3 painted contigs A83" width="100%"></picture></p>
+
+You may have noticed that the contig painting was a bit more lined up in [[example 1|Illustrated example 1]] and [[example 2|Illustrated example 2]] than it is here. That's because the previous two examples were done with completed assemblies that had consistent starting positions, while this example's assemblies are made of short-read contigs.
 
 
 
