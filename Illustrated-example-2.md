@@ -30,7 +30,7 @@ Also note the square-root transform on the x-axis. So while the right peak looks
 Here is INF357, the first assembly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_2_painted_contigs_INF357-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_2_painted_contigs_INF357.png" alt="Example 1 painted contigs INF357" width="100%"></picture></p>
 
-And here is KSB1_8D, the first assembly:
+And here is KSB1_8D, the second assembly:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_2_painted_contigs_KSB1_8D-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_2_painted_contigs_KSB1_8D.png" alt="Example 1 painted contigs KSB1_8D" width="100%"></picture></p>
 
 
