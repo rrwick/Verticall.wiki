@@ -11,6 +11,8 @@ Unlike in the previous two examples, these are fragmented Illumina-only assembli
 Here is the distance distribution with the smoothing and partitioning shown:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution.png" alt="Example 3 distribution" width="70%"></picture></p>
 
+These two genomes are very closely related in the vertically-inherited parts of their genomes - the majority of the sliding windows have zero differences. So most of the distribution's mass is pushed up against the left side.
+
 There is horizontal content in this distribution, but you have to zoom way down on the y-axis to see it:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution_zoomed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/example_3_distribution_zoomed.png" alt="Example 3 distribution - zoomed" width="70%"></picture></p>
 
@@ -37,4 +39,4 @@ You may have noticed that the contig painting was a bit more lined up in [[examp
 
 The [[mean distance|Distance metrics]] between these two isolates (using the entirety of their alignments) is 0.00304. This is similar to the value you'd get using [Mash](https://mash.readthedocs.io/en/latest/) (distance=0.00406) or [FastANI](https://github.com/ParBLiSS/FastANI) (identity=99.667%, distance=0.00333).
 
-However, that distance includes the horizontally-acquired regions, so if we want the _vertical_ distance (i.e. the distance using only the vertically-inherited parts of the genome), it will be too high. Verticall's [[mean vertical distance|Distance metrics]] only uses the vertically-painted parts of the alignments and gives a lower distance of 0.00006.
+However, that distance includes the horizontally-acquired regions, so if we want the _vertical_ distance (i.e. the distance using only the vertically-inherited parts of the genome), it will be too high. Verticall's [[mean vertical distance|Distance metrics]] only uses the vertically-painted parts of the alignments and gives a much lower distance of 0.00006.
