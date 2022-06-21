@@ -1,6 +1,6 @@
 This page illustrates the [[Verticall pairwise]] process using a real pair of assemblies:
-* XXXXX
-* XXXXX
+* [A388](https://www.ncbi.nlm.nih.gov/biosample/SAMEA1466008): an _Acinetobacter baumannii_ isolate from Greece
+* [A83](https://www.ncbi.nlm.nih.gov/biosample/SAMEA1466082): an _Acinetobacter baumannii_ isolate from Australia
 
 
 
