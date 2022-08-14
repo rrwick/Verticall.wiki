@@ -5,16 +5,23 @@
 
 Phylogenetic trees of bacteria aim to reconstruct their vertical (i.e. via parent cell to daughter cell) evolutionary history. And if bacteria _only_ evolved vertically, then you could confidently use their entire genomes when building a tree. However, many bacteria also exchange DNA horizontally, e.g. via phage integration or homologous recombination. This means that different parts of bacterial genomes can have different evolutionary histories, so building a tree with the entire genome can yield a confused and distorted tree. So if you have a collection of bacterial genomes and want to build a tree that accurately reflects their vertical evolutionary history, you want to only use the parts of their genomes that were inherited vertically – i.e. ignore horizontally acquired parts of their genomes.
 
-Programs such as [Gubbins](https://github.com/nickjcroucher/gubbins) and [ClonalFrameML](https://github.com/xavierdidelot/ClonalFrameML) have been developed to solve this exact problem, and they can work very well in some circumstances.
+Programs such as [Gubbins](https://github.com/nickjcroucher/gubbins) and [ClonalFrameML](https://github.com/xavierdidelot/ClonalFrameML) have been developed to solve this exact problem, and they can work very well in some circumstances. But they require closely related groups of genomes and don't scale well to very large numbers. E.g. you can't run Gubbins/ClonalFrameML on genomes that span a species such as _E. coli_ – there's too much variation. And you can't run Gubbins/ClonalFrameML on a collection of 5000 genomes – it would take too long. 
 
 
 
 ## The solution
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Verticall is a tool for building recombination-free trees, and it works in contexts that Gubbins and ClonalFrameML do not. Briefly, Verticall works by conducting pairwise alignment between genome assemblies, non-parametrically determining the 'correct' genomic distance and then labelling regions of the assemblies as either vertical or horizontal (see [[Pairwise assembly comparison]] for details). This allows it to handle larger and more diverse datasets.
+
+Verticall can be run in two distinct ways, each with their advantages:
+1. Conduct all pairwise assembly comparisons and use the results to build a distance matrix. You can then use that distance matrix to build a distance tree. See [[Distance tree workflow]] for details.
+2. Compare each assembly to a reference genome to mask horizontal regions from a SNP matrix. You can then use that masked SNP matrix to build n ML tree. See [[ML tree workflow]] for details.
 
 
 
 ## Some caveats
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Before you dive in to using Verticall, here are some things to keep in mind:
+* Since Verticall is assembly-based, you'll need to assemble your genomes before you can use it. Good assemblies (e.g. with a big N50) are better, but they don't have to be very good. See [[Effect of assembly fragmentation]] for more details.
+
+Verticall takes a more broad-brushstroke approach to finding recombination than Gubbins/ClonalFrameML, so 
