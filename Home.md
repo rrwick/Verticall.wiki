@@ -11,11 +11,13 @@ Programs such as [Gubbins](https://github.com/nickjcroucher/gubbins) and [Clonal
 
 ## The solution
 
-Verticall is a tool for building recombination-free trees, and it works in contexts that Gubbins and ClonalFrameML do not. Briefly, Verticall works by conducting pairwise alignment between genome assemblies, non-parametrically determining the 'correct' genomic distance and then labelling regions of the assemblies as either vertical or horizontal (see [[Pairwise assembly comparison]] for details). This allows it to handle larger and more diverse datasets.
+Verticall is a tool for building recombination-free trees, and it works in contexts that Gubbins and ClonalFrameML do not. In addition to finding/masking recombination from outside the genomes (i.e. regions with too much sequence divergence), it can also find/mask recombination from within the genomes (i.e. regions with too little sequence divergence). This allows it to handle more diverse datasets than other tools.
 
-Verticall can be run in two distinct ways, each with their advantages:
-1. Conduct all pairwise assembly comparisons and use the results to build a distance matrix. You can then use that distance matrix to build a distance tree. See [[Distance tree workflow]] for details.
-2. Compare each assembly to a reference genome to mask horizontal regions from a SNP matrix. You can then use that masked SNP matrix to build n ML tree. See [[ML tree workflow]] for details.
+Briefly, Verticall works by conducting pairwise alignment between genome assemblies, non-parametrically determining the 'correct' genomic distance and then labelling regions of the assemblies as either vertical or horizontal (see [[Pairwise assembly comparison]] for details).
+
+Verticall can be run in two distinct modes, each with their advantages:
+1. Conduct all pairwise assembly comparisons and use the results to build a distance matrix. You can then use that distance matrix to build a distance tree. This mode is appropriate for diverse datasets, even spanning multiple species. See [[Distance tree workflow]] for details.
+2. Compare each assembly to a reference genome to mask horizontal regions from a SNP matrix. You can then use that masked SNP matrix to build n ML tree. This mode is appropriate for very large datasets with thousands of genomes. See [[ML tree workflow]] for details.
 
 
 
@@ -23,5 +25,4 @@ Verticall can be run in two distinct ways, each with their advantages:
 
 Before you dive in to using Verticall, here are some things to keep in mind:
 * Since Verticall is assembly-based, you'll need to assemble your genomes before you can use it. Good assemblies (e.g. with a big N50) are better, but they don't have to be very good. See [[Effect of assembly fragmentation]] for more details.
-
-Verticall takes a more broad-brushstroke approach to finding recombination than Gubbins/ClonalFrameML, so 
+* Verticall takes a more broad-brushstroke approach to finding recombination than Gubbins/ClonalFrameML, i.e. it finds/mask recombination in larger chunks. This means that if your dataset is suitable for Gubbins/ClonalFrameML (i.e. a small and closely related group of genomes), then using those tools will probably give you better results.
