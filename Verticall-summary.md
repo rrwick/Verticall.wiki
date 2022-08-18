@@ -1,4 +1,4 @@
-The `verticall summary` command is an optional step in the [[distance tree]] workflow. It takes the TSV file made by `verticall pairwise` and produces either a table or an interactive plot showing which regions of a given assembly are vertical, horizontal or unaligned to the other assemblies.
+The `verticall summary` command is an optional step in the [[distance tree workflow]]. It takes the TSV file made by `verticall pairwise` and produces either a table or an interactive plot showing which regions of a given assembly are vertical, horizontal or unaligned to the other assemblies.
 
 ```
 usage: verticall summary -i IN_FILE -a ASSEMBLY [--all] [--plot]
