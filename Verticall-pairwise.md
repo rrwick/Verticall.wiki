@@ -1,16 +1,6 @@
-The `verticall pairwise` command is at the core of Verticall's functionality and is part of both the [[distance tree]] and [[ML tree]] workflows.
+The `verticall pairwise` command is at the core of Verticall's functionality and is part of both the [[Distance tree workflow]] and [[ML tree workflow]].
 
 
-
-## Example usage
-
-
-
-## Important settings
-
-
-
-## Full help output
 ```
 usage: verticall pairwise -i IN_DIR -o OUT_FILE [-r REFERENCE] [--window_count WINDOW_COUNT]
                           [--window_size WINDOW_SIZE] [--ignore_indels]
