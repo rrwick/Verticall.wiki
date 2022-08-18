@@ -1,5 +1,9 @@
 The `verticall view` command is an optional step to visualise some of Verticall's inner workings using interactive plots. It operates on a single assembly pair. This step is not required for any workflow, but it can help you to understand exactly why Verticall behaved the way it did for a particular pair of assemblies.
 
+
+
+## Full help output
+
 ```
 usage: verticall view -i IN_DIR -n NAMES [--window_count WINDOW_COUNT] [--window_size WINDOW_SIZE]
                       [--ignore_indels] [--smoothing_factor SMOOTHING_FACTOR]
