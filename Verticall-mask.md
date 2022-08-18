@@ -1,16 +1,5 @@
 The `verticall mask` command is part of the [[ML tree]] workflow. It takes the TSV file made by `verticall pairwise` and a whole-genome pseudo-alignment, and it produces a version of the alignment with horizontal regions masked out.
 
-
-
-## Example usage
-
-
-
-## Important settings
-
-
-
-## Full help output
 ```
 usage: verticall mask -i IN_TSV -a IN_ALIGNMENT -o OUT_ALIGNMENT [--image IMAGE]
                       [--vertical_colour VERTICAL_COLOUR] [--horizontal_colour HORIZONTAL_COLOUR]
