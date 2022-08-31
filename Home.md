@@ -17,7 +17,7 @@ Briefly, Verticall works by conducting pairwise alignment between genome assembl
 
 Verticall can be run in two distinct modes, each with their advantages:
 1. Conduct all pairwise assembly comparisons and use the results to build a distance matrix. You can then use that distance matrix to build a distance tree. This mode is appropriate for diverse datasets, even spanning multiple species. See [[Distance tree workflow]] for details.
-2. Compare each assembly to a reference genome to mask horizontal regions from a SNP matrix. You can then use that masked SNP matrix to build n ML tree. This mode is appropriate for very large datasets with thousands of genomes. See [[ML tree workflow]] for details.
+2. Compare each assembly to a reference genome to mask horizontal regions from a SNP matrix. You can then use that masked SNP matrix to build an ML tree. This mode is appropriate for very large datasets with thousands of genomes. See [[ML tree workflow]] for details.
 
 
 
