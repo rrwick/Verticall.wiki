@@ -39,6 +39,8 @@ tree <- midpoint(tree)                           # midpoint-root the tree
 write.tree(tree, "verticall.newick")             # save the tree to file in Newick format
 ```
 
+BIONJ in ape produces a nearly identical tree to the CLI tool above, the main difference being that ape gives more numerical precision in its branch lengths. For example, the BIONJ CLI tool might give a branch length of `0.000050` where BIONJ in ape would give `4.960667866e-05`.
+
 
 
 ## FastME v1 (ape)
@@ -54,8 +56,6 @@ tree$edge.length <- pmax(tree$edge.length, 0.0)  # set any negative branch lengt
 tree <- midpoint(tree)                           # midpoint-root the tree
 write.tree(tree, "verticall.newick")             # save the tree to file in Newick format
 ```
-
-BIONJ in ape produces a nearly identical tree to the CLI tool above, the main difference being that ape gives more numerical precision in its branch lengths. For example, the BIONJ CLI tool might give a branch length of `0.000050` where BIONJ in ape would give `4.960667866e-05`.
 
 
 
