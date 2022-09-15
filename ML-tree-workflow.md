@@ -14,15 +14,16 @@ Some key points:
 ## Requirements
 
 * An assembly for each of your genomes in FASTA format.
-  * Sample names are taken from the assembly filenames – e.g. `Sample_123.fasta` is good, `assembly.fasta` is bad.
+  * Put this in a single directory (the instructions below assume this directory is named `assemblies`).
+  * Sample names are taken from the assembly filenames: e.g. `Sample_123.fasta` is good, `assembly.fasta` is bad.
   * The assemblies cannot contain ambiguous bases. You can use [[Verticall repair]] to split contigs at ambiguous bases if necessary.
 * A reference sequence in FASTA format.
-  * Naming this `Reference.fasta` is recommended.
   * The reference must contain only one sequence and cannot contain ambiguous bases.
 * A whole-genome pseudo-alignment in FASTA format.
-  * This must contain the full reference sequence – i.e. both variant and invariant sites must be included.
+  * This must include the reference sequence as well as each isolate.
+  * This must span the full reference sequence – i.e. both variant and invariant sites must be included.
   * If you have reads for your genomes, a `clean.full.aln` alignment file from [Snippy](https://github.com/tseemann/snippy) works well.
-  * If you don't have reads for your genomes, the `generate_ska_alignment.py` script in [Gubbins]
+  * If you don't have reads for your genomes, you can use the `generate_ska_alignment.py` script in [Gubbins].
 
 
 
@@ -30,12 +31,22 @@ Some key points:
 
 ## Step 1: perform pairwise comparisons of each assembly to the reference
 
+```bash
+verticall pairwise -i assemblies -o verticall.tsv -r reference.fasta --threads 32 --skip_check
+```
 
 
 
 ## Step 2: mask horizontal regions and unaligned regions in the pseudo-alignment
 
+```bash
+verticall mask -i verticall.tsv -a alignment.fasta -o verticall.fasta
+```
 
 
 
 ## Step 3: build a tree with using an ML algorithm
+
+```bash
+iqtree2 -s verticall_no_invariant.fasta
+```
