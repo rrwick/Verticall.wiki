@@ -14,6 +14,7 @@ Some key points about the ML tree workflow:
   * Put this in a single directory (the instructions below assume this directory is named `assemblies`).
   * Sample names are taken from the assembly filenames: e.g. `Sample_123.fasta` is good, `assembly.fasta` is bad.
   * The assemblies cannot contain ambiguous bases. You can use [[Verticall repair]] to split contigs at ambiguous bases if necessary.
+  * Good assemblies (e.g. with a big N50) are better, but fragmented assemblies are okay.
 * A reference sequence in FASTA format.
   * The reference must contain only one sequence and cannot contain ambiguous bases.
 * A whole-genome pseudo-alignment in FASTA format.
