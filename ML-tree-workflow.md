@@ -1,8 +1,8 @@
 This page described how to use Verticall to produce a distance-based tree. This workflow is best suited to collections of closely related isolates which are too large for [Gubbins](https://github.com/nickjcroucher/gubbins).
 
-Some key points:
+Some key points about the ML tree workflow:
 * It requires a whole-genome pseudo-alignment, and is thus better suited to closely-related groups of isolates. If your isolates are diverse, consider using the [[Distance tree workflow]] instead.
-* It is very fast and scales well with the number of isolates: _O_(_n_). So this workflow is suitable for very large datasets containing thousands of isolates.
+* It is fast and scales well with the number of isolates: _O_(_n_). So this workflow is suitable for very large datasets containing thousands of isolates.
 * It filters out recombination in only one way: by painting the contigs and ignoring horizontal parts relative to a reference. This means it is not as sensitive as the [[Distance tree workflow]] or [Gubbins](https://github.com/nickjcroucher/gubbins).
 
 
