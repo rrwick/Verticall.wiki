@@ -6,25 +6,44 @@ Take a look at their wiki pages for a more detailed discussion of each approach.
 
 
 
+
 ## Distance tree
 
-* Requirements:
-  * An assembly for each of your genomes in FASTA format.
-* Step 1: perform all pairwise comparisons with [[Verticall pairwise]]:
-  * `verticall pairwise -i assemblies -o verticall.tsv`
-* Step 2: produce a [PHYLIP distance matrix](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix) with [[Verticall matrix]]:
-  * `verticall matrix -i verticall.tsv -o verticall.phylip`
-* Step 3: use a [[distance-based algorithm|Distance-based tree methods]] to build a tree using the matrix.
+Requirements: a directory containing an assembly for each of your genomes in FASTA format.
+
+Step 1: perform all pairwise comparisons with [[Verticall pairwise]]:
+```bash
+verticall pairwise -i assemblies -o verticall.tsv
+```
+
+Step 2: produce a [PHYLIP distance matrix](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix) with [[Verticall matrix]]:
+```bash
+verticall matrix -i verticall.tsv -o verticall.phylip
+```
+
+Step 3: use a [[distance-based algorithm|Distance-based tree methods]] to build a tree using the matrix:
+```bash
+fastme --method B --nni B --spr -i verticall.phylip -o verticall.newick
+```
+
 
 
 
 ## ML tree
-* Requirements:
-  * An assembly for each of your genomes in FASTA format.
-  * A reference sequence in FASTA format.
-  * A whole-genome pseudo-alignment in FASTA format.
-* Step 1: perform pairwise comparisons of each assembly to the reference with [[Verticall pairwise]]:
-  * `verticall pairwise -i assemblies -o verticall.tsv -r reference.fasta`
-* Step 2: mask horizontal regions and unaligned regions in the pseudo-alignment using [[Verticall mask]]:
-  * `verticall mask -i verticall.tsv -a alignment.fasta -o masked_alignment.fasta`
-* Step 3: build a tree with using an ML algorithm such as [IQ-TREE](http://www.iqtree.org/) or [RAxML-NG](https://github.com/amkozlov/raxml-ng).
+
+Requirements: a directory containing an assembly for each of your genomes in FASTA format, a reference sequence in FASTA format and a whole-genome pseudo-alignment in FASTA format.
+
+Step 1: perform pairwise comparisons of each assembly to the reference with [[Verticall pairwise]]:
+```bash
+verticall pairwise -i assemblies -o verticall.tsv -r reference.fasta
+```
+
+Step 2: mask horizontal regions and unaligned regions in the pseudo-alignment using [[Verticall mask]]:
+```bash
+verticall mask -i verticall.tsv -a alignment.fasta -o masked_alignment.fasta
+```
+
+Step 3: build a tree with using an ML algorithm such as [IQ-TREE](http://www.iqtree.org/) or [RAxML-NG](https://github.com/amkozlov/raxml-ng):
+```bash
+iqtree2 -s masked_alignment.fasta
+```
