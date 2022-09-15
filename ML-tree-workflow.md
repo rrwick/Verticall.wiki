@@ -8,9 +8,6 @@ Some key points:
 
 
 
-
-
-
 ## Requirements
 
 * An assembly for each of your genomes in FASTA format.
