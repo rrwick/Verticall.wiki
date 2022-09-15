@@ -43,7 +43,7 @@ Step 2: mask horizontal regions and unaligned regions in the pseudo-alignment us
 verticall mask -i verticall.tsv -a alignment.fasta -o masked_alignment.fasta
 ```
 
-Step 3: build a tree with using an ML algorithm such as [IQ-TREE](http://www.iqtree.org/) or [RAxML-NG](https://github.com/amkozlov/raxml-ng):
+Step 3: build a tree with using an ML algorithm such as [IQ-TREE](http://www.iqtree.org/):
 ```bash
 iqtree2 -s masked_alignment.fasta
 ```
