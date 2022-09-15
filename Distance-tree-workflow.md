@@ -1,4 +1,16 @@
-* Requirements:
+This page described how to use Verticall to produce a distance-based tree. This workflow is best suited to collections of isolates which are too diverse for [Gubbins](https://github.com/nickjcroucher/gubbins).
+
+Some key points:
+* It works with both closely related groups of isolates and highly diverse isolates. However, distance-based trees are not ideal for very closely related groups (e.g. 10s of SNPs between isolates).
+* It scales with the square of the number of isolates: _O_(_n_<sup>2</sup>). Small collections should be fast, but large collections (e.g. thousands of isolates) will take a lot of time and/or CPUs.
+* It filters out recombination in two ways: 1) by painting the alignments and ignoring horizontal parts and 2) by using the median sliding-window distance which is robust to outliers. This makes it more sensitive than the [[ML tree workflow]].
+
+
+
+
+
+
+## Requirements
   * An assembly for each of your genomes in FASTA format.
     * Sample names are taken from the assembly filenames – e.g. `Sample_123.fasta` is good, `assembly.fasta` is bad.
     * The assemblies cannot contain ambiguous bases. You can use [[Verticall repair]] to split contigs at ambiguous bases if necessary.
