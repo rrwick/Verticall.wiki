@@ -8,11 +8,34 @@ Some key points about the distance tree workflow:
 
 
 
-
-
 ## Requirements
   * An assembly for each of your genomes in FASTA format.
     * Put this in a single directory (the instructions below assume this directory is named `assemblies`).
     * Sample names are taken from the assembly filenames: e.g. `Sample_123.fasta` is good, `assembly.fasta` is bad.
     * The assemblies cannot contain ambiguous bases. You can use [[Verticall repair]] to split contigs at ambiguous bases if necessary.
     * Good assemblies (e.g. with a big N50) are better, but fragmented assemblies are okay.
+
+
+
+
+## Step 1: pairwise comparisons
+
+
+This command will perform pairwise comparisons of each assembly to the reference with [[Verticall pairwise]]:
+```bash
+verticall pairwise -i assemblies -o verticall.tsv
+```
+
+This scales _O_(_n_<sup>2</sup>) with the number of assemblies, so it may take a long time for large collections. If you have a big computing cluster, you can parallelise the work with the `--part` option like this:
+```bash
+# First run this to completion to ensure all alignment indices are built:
+verticall pairwise -i assemblies -o verticall.tsv --index_only
+
+# Then launch jobs:
+for i in {001..100}; do
+    job_scheduler "verticall pairwise -i assemblies -o verticall_"$i".tsv --part "$i"/100 --skip_check"
+done
+
+# When the jobs are finished, merge the results together:
+cat verticall_*.tsv > verticall.tsv
+```
