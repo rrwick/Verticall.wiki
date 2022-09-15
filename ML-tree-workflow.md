@@ -1,4 +1,17 @@
-### Requirements
+This page described how to use Verticall to produce a distance-based tree. This workflow is best suited to collections of closely related isolates which are too large for [Gubbins](https://github.com/nickjcroucher/gubbins).
+
+Some key points:
+* It requires a whole-genome pseudo-alignment, and is thus better suited to closely-related groups of isolates. If your isolates are diverse, consider using the [[Distance tree workflow]] instead.
+* It is very fast and scales well with the number of isolates: _O_(_n_). So this workflow is suitable for very large datasets containing thousands of isolates.
+* It filters out recombination in only one way: by painting the contigs and ignoring horizontal parts relative to a reference. This means it is not as sensitive as the [[Distance tree workflow]] or [Gubbins](https://github.com/nickjcroucher/gubbins).
+
+
+
+
+
+
+
+## Requirements
 
 * An assembly for each of your genomes in FASTA format.
   * Sample names are taken from the assembly filenames – e.g. `Sample_123.fasta` is good, `assembly.fasta` is bad.
@@ -14,14 +27,15 @@
 
 
 
-### Step 1: perform pairwise comparisons of each assembly to the reference
+
+## Step 1: perform pairwise comparisons of each assembly to the reference
 
 
 
 
-### Step 2: mask horizontal regions and unaligned regions in the pseudo-alignment
+## Step 2: mask horizontal regions and unaligned regions in the pseudo-alignment
 
 
 
 
-### Step 3: build a tree with using an ML algorithm
+## Step 3: build a tree with using an ML algorithm
