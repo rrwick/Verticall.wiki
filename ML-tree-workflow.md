@@ -29,7 +29,7 @@ Some key points about the ML tree workflow:
 ## Step 1: perform pairwise comparisons of each assembly to the reference
 
 ```bash
-verticall pairwise -i assemblies -o verticall.tsv -r reference.fasta --threads 32 --skip_check
+verticall pairwise -i assemblies -o verticall.tsv -r reference.fasta
 ```
 
 
@@ -45,5 +45,5 @@ verticall mask -i verticall.tsv -a alignment.fasta -o verticall.fasta
 ## Step 3: build a tree with using an ML algorithm
 
 ```bash
-iqtree2 -s verticall_no_invariant.fasta
+iqtree2 -s verticall.fasta
 ```
