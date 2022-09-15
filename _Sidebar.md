@@ -20,7 +20,4 @@
   * [[Primary vs secondary results]]
 * Other info
   * [[Distance-based tree methods]]
-  * [[Verticall vs Gubbins vs ClonalFrameML]]
-  * [[Effect of assembly fragmentation]]
-  * [[Effect of smoothing factor]]
-* [[FAQ and miscellaneous tips]]
+  * [[FAQ and miscellaneous tips]]
