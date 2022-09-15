@@ -18,7 +18,6 @@
     * [[Illustrated example 3]]
   * [[Columns in pairwise TSV file]]
   * [[Primary vs secondary results]]
-  * [[Distance metrics]]
 * Other info
   * [[Distance-based tree methods]]
   * [[Verticall vs Gubbins vs ClonalFrameML]]
