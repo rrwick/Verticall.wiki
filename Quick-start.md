@@ -9,7 +9,7 @@ Take a look at their wiki pages for a more detailed discussion of each approach.
 ## Sample data
 
 If you want a quick and easy dataset to try Verticall, you can find one in the [`sample_data`](https://github.com/rrwick/Verticall/tree/main/sample_data) directory of this repo. There you will find `sample_data.tar.gz` which contains:
-* `assemblies`: a directory with five synthetic genomes (required for both the [[Distance tree workflow]] and the [[ML tree workflow]])
+* `assemblies`: a directory with five synthetic genomes (required for both the [[distance tree workflow]] and the [[ML tree workflow]])
 * `reference.fasta`: a reference genome for the assemblies (required for the [[ML tree workflow]])
 * `alignment.fasta`: a whole-genome alignment of the five genomes plus the reference (required for the [[ML tree workflow]])
 
