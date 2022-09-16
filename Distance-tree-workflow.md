@@ -20,7 +20,6 @@ Some key points about the distance tree workflow:
 
 ## Step 1: pairwise comparisons
 
-
 This command will perform pairwise comparisons of each assembly to the reference with [[Verticall pairwise]]:
 ```bash
 verticall pairwise -i assemblies -o verticall.tsv
@@ -39,3 +38,25 @@ done
 # When the jobs are finished, merge the results together:
 cat verticall_*.tsv > verticall.tsv
 ```
+
+
+
+## Step 2: distance matrix
+
+This [[Verticall matrix]] command will produce a [PHYLIP distance matrix](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix) from the TSV file:
+```bash
+verticall matrix -i verticall.tsv -o verticall.phylip
+```
+
+
+
+
+
+## Step 3: tree
+
+Here's a minimal tree-building command with [FastME](https://gite.lirmm.fr/atgc/FastME):
+```bash
+fastme -i verticall.phylip -o verticall.newick
+```
+
+See [[Distance based tree methods]] for more info on building trees from a distance matrix.
