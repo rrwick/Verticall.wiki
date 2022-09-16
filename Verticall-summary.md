@@ -16,6 +16,14 @@ verticall summary -i verticall.tsv -a assemblies/abc.fasta --plot
 ```
 
 
+
+
+## Example plot
+
+<p align="center"><picture><img src="https://github.com/rrwick/Verticall/wiki/images/summary.png" alt="Verticall summary plot" width="80%"></picture></p>
+
+
+
 ## Full help output
 
 ```
