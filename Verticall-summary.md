@@ -20,7 +20,11 @@ verticall summary -i verticall.tsv -a assemblies/abc.fasta --plot
 
 ## Example plot
 
+Here's an example plot showing the summary for _Klebsiella variicola_ assembly in a collection of 210 _Klebsiella pneumoniae_ species complex assemblies:
+
 <p align="center"><picture><img src="https://github.com/rrwick/Verticall/wiki/images/summary.png" alt="Verticall summary plot" width="80%"></picture></p>
+
+This was a completed assembly, which makes for cleaner summary plots. Contigs are separated by solid vertical lines (most of the plot is the big chromosomal contig). The data is shown as a stacked area plot, where blue is vertical, red is horizontal and grey is unaligned. These three values total to 209 (the number of other assemblies) at each position. For most of the assembly, this genome is vertical compared to the other assemblies, indicated by the blue. However, two large pieces of the chromosome are mostly horizontal (this was a case of cross-species recombination). And a few pieces of the assembly (especially in the plasmid contigs) are mostly unaligned, indicating accessory genome.
 
 
 
