@@ -5,33 +5,32 @@ The `verticall summary` command is an optional step in the [[distance tree workf
 ## Full help output
 
 ```
-usage: verticall summary -i IN_FILE -a ASSEMBLY [--all] [--plot]
-                         [--vertical_colour VERTICAL_COLOUR]
-                         [--horizontal_colour HORIZONTAL_COLOUR]
-                         [--ambiguous_colour AMBIGUOUS_COLOUR] [-h] [--version]
+usage: verticall summary -i IN_FILE -a ASSEMBLY [--all] [--plot] [--vertical_colour VERTICAL_COLOUR]
+                         [--horizontal_colour HORIZONTAL_COLOUR] [--ambiguous_colour AMBIGUOUS_COLOUR]
+                         [-h] [--version]
 
 summarise regions for one assembly
 
 Required arguments:
-  -i IN_FILE, --in_file IN_FILE  Filename of tsv created by vertical pairwise
+  -i IN_FILE, --in_file IN_FILE    Filename of tsv created by vertical pairwise
   -a ASSEMBLY, --assembly ASSEMBLY
-                                 Filename of assembly to be summarised
+                                   Filename of assembly to be summarised
 
 Settings:
-  --all                          Output one line for all assembly positions (default: omit
-                                 redundant adjacent lines)
-  --plot                         Instead of outputting a table, display an interactive plot
-                                 (default: False)
+  --all                            Output one line for all assembly positions (default: omit redundant
+                                   adjacent lines)
+  --plot                           Instead of outputting a table, display an interactive plot (default:
+                                   False)
 
 Colours:
   --vertical_colour VERTICAL_COLOUR
-                                 Hex colour for vertical inheritance (default: #4859a0)
+                                   Hex colour for vertical inheritance (default: #4859a0)
   --horizontal_colour HORIZONTAL_COLOUR
-                                 Hex colour for horizontal inheritance (default: #c47e7e)
+                                   Hex colour for horizontal inheritance (default: #c47e7e)
   --ambiguous_colour AMBIGUOUS_COLOUR
-                                 Hex colour for ambiguous inheritance (default: #c9c9c9)
+                                   Hex colour for ambiguous inheritance (default: #c9c9c9)
 
 Other:
-  -h, --help                     Show this help message and exit
-  --version                      Show program's version number and exit
+  -h, --help                       Show this help message and exit
+  --version                        Show program's version number and exit
 ```
