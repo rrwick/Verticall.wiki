@@ -4,7 +4,7 @@
   * [[Quick start]]
   * [[Distance tree workflow]]
   * [[ML tree workflow]]
-* Detailed usage information
+* Usage information
   * [[Verticall pairwise]]
   * [[Verticall view]]
   * [[Verticall matrix]]
