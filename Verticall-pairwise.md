@@ -1,4 +1,4 @@
-The `verticall pairwise` command is at the core of Verticall's functionality and is part of both the [[distance tree workflow]] and [[ML tree workflow]].
+The `verticall pairwise` command is at the core of Verticall's functionality and is part of both the [[distance tree workflow]] and [[ML tree workflow]]. See the [[Pairwise assembly comparison]] page for a detailed explanation of how it works.
 
 
 
