@@ -1,13 +1,17 @@
-The `verticall view` command is an optional step to visualise some of Verticall's inner workings using interactive plots. It operates on a single assembly pair. This step is not required for any workflow, but it can help you to understand exactly why Verticall behaved the way it did for a particular pair of assemblies.
+The `verticall view` command is an optional step to visualise some of Verticall's inner workings using interactive plots. It operates on a single assembly pair. This step is not required for any workflow, but it can help you to understand exactly why Verticall behaved the way it did for a particular pair of assemblies. When run, `verticall view` produces four plots, examples of which are shown below.
 
-It must be given a directory of assemblies and the names of which two assemblies will be compared.
 
-Example command:
+
+
+## Example usage
+
+Verticall view must be given a directory of assemblies and the names of which two assemblies will be compared.
+
 ```bash
 verticall view -i assemblies --names a,b
 ```
 
-When run, `verticall view` produces the following four plots.
+
 
 ## Figure 1
 
