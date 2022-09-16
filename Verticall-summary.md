@@ -3,6 +3,18 @@ The `verticall summary` command is an optional step to summary the painting of o
 * an interactive plot visualising the table data
 
 
+## Example usage
+
+To produce a table:
+```bash
+verticall summary -i verticall.tsv -a assemblies/abc.fasta
+```
+
+To produce an interactive plot:
+```bash
+verticall summary -i verticall.tsv -a assemblies/abc.fasta --plot
+```
+
 
 ## Full help output
 
