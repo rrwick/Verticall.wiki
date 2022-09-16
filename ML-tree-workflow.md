@@ -38,7 +38,7 @@ Unlike in the [[Distance tree workflow]], this will _not_ perform all pairwise c
 
 
 
-## Step 2: produce a masked alignment
+## Step 2: masked alignment
 
 This [[Verticall mask]] command will mask horizontal regions and unaligned regions in the pseudo-alignment:
 ```bash
@@ -49,9 +49,9 @@ If you want to exclude the reference genome from the masked aligned, use `--excl
 
 
 
-## Step 3: build an ML tree
+## Step 3: tree
 
-Here's a minimal tree-building command with [IQ-TREE](http://www.iqtree.org/):
+Here's a minimal tree-building command with [IQ-TREE](http://www.iqtree.org):
 ```bash
 iqtree2 -s masked_alignment.fasta
 ```
