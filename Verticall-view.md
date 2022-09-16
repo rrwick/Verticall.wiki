@@ -4,11 +4,19 @@ When run, `verticall view` produces the following four plots.
 
 ## Figure 1
 
+<p align="center"><picture><img src="https://github.com/rrwick/Verticall/wiki/images/view_figure_1.png" alt="Verticall view figure 1" width="60%"></picture></p>
+
 ## Figure 2
+
+<p align="center"><picture><img src="https://github.com/rrwick/Verticall/wiki/images/view_figure_2.png" alt="Verticall view figure 2" width="60%"></picture></p>
 
 ## Figure 3
 
+<p align="center"><picture><img src="https://github.com/rrwick/Verticall/wiki/images/view_figure_3.png" alt="Verticall view figure 3" width="80%"></picture></p>
+
 ## Figure 4
+
+<p align="center"><picture><img src="https://github.com/rrwick/Verticall/wiki/images/view_figure_4.png" alt="Verticall view figure 4" width="80%"></picture></p>
 
 
 
