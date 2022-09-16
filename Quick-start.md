@@ -18,7 +18,8 @@ If you want a quick and easy dataset to try Verticall, you can find one in the [
 
 ## Distance tree
 
-Requirements: a directory containing an assembly for each of your genomes in FASTA format.
+Requirements:
+* a directory containing an assembly for each of your genomes in FASTA format.
 
 Step 1: perform all pairwise comparisons with [[Verticall pairwise]]:
 ```bash
@@ -40,7 +41,10 @@ fastme --method B --nni B --spr -i verticall.phylip -o verticall.newick
 
 ## ML tree
 
-Requirements: a directory containing an assembly for each of your genomes in FASTA format, a reference sequence in FASTA format and a whole-genome pseudo-alignment in FASTA format.
+Requirements:
+* a directory containing an assembly for each of your genomes in FASTA format
+* a reference sequence in FASTA format
+* a whole-genome pseudo-alignment in FASTA format
 
 Step 1: perform pairwise comparisons of each assembly to the reference with [[Verticall pairwise]]:
 ```bash
