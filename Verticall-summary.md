@@ -20,7 +20,7 @@ verticall summary -i verticall.tsv -a assemblies/abc.fasta --plot
 
 ## Example plot
 
-Here's an example plot showing the summary for _Klebsiella variicola_ assembly in a collection of 210 _Klebsiella pneumoniae_ species complex assemblies:
+Here's an example plot showing the summary for a _Klebsiella variicola_ assembly in a collection of 210 assemblies spanning the _Klebsiella pneumoniae_ species complex:
 
 <p align="center"><picture><img src="https://github.com/rrwick/Verticall/wiki/images/summary.png" alt="Verticall summary plot" width="80%"></picture></p>
 
