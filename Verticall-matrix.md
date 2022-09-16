@@ -1,4 +1,4 @@
-The `verticall matrix` command is part of the [[distance tree workflow]]. It takes the TSV file made by `verticall pairwise` and produces a [PHYLIP distance matrix](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix).
+The `verticall matrix` command is part of the [[distance tree workflow]] (see that page for example commands). It takes the TSV file made by `verticall pairwise` and produces a [PHYLIP distance matrix](https://www.mothur.org/wiki/Phylip-formatted_distance_matrix).
 
 
 
