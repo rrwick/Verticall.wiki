@@ -1,5 +1,15 @@
 The `verticall view` command is an optional step to visualise some of Verticall's inner workings using interactive plots. It operates on a single assembly pair. This step is not required for any workflow, but it can help you to understand exactly why Verticall behaved the way it did for a particular pair of assemblies.
 
+When run, `verticall view` produces the following four plots.
+
+## Figure 1
+
+## Figure 2
+
+## Figure 3
+
+## Figure 4
+
 
 
 ## Full help output
