@@ -15,8 +15,8 @@ One of its most important options is `--distance_type` which specifies which dis
 
 ```
 usage: verticall matrix -i IN_FILE -o OUT_FILE
-                        [--distance_type {mean,mean_window,median_window,
-                                          peak_window,mean_vertical_window,median_vertical_window,mean_vertical}]
+                        [--distance_type {mean,mean_window,median_window,peak_window,
+                                          mean_vertical_window,median_vertical_window,mean_vertical}]
                         [--asymmetrical] [--no_jukes_cantor] [--multi {first,exclude,low,high}]
                         [--include_names INCLUDE_NAMES] [--exclude_names EXCLUDE_NAMES] [-h]
                         [--version]
@@ -29,7 +29,8 @@ Required arguments:
                                    Filename of PHYLIP matrix output
 
 Settings:
-  --distance_type {mean,mean_window,median_window,peak_window,mean_vertical_window,median_vertical_window,mean_vertical}
+  --distance_type {mean,mean_window,median_window,peak_window,
+                   mean_vertical_window,median_vertical_window,mean_vertical}
                                    Which distance to use in matrix (choose from mean, mean_window,
                                    median_window, peak_window, mean_vertical_window,
                                    median_vertical_window and mean_vertical, default:
