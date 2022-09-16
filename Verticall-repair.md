@@ -41,12 +41,12 @@ usage: verticall repair -i IN_FILE -o OUT_FILE [-h] [--version]
 repair assembly for use in Verticall
 
 Required arguments:
-  -i IN_FILE, --in_file IN_FILE  Filename of assembly in need of repair
+  -i IN_FILE, --in_file IN_FILE    Filename of assembly in need of repair
   -o OUT_FILE, --out_file OUT_FILE
-                                 Filename of repaired assembly output (if the same as -i, the
-                                 input file will be overwritten)
+                                   Filename of repaired assembly output (if the same as -i, the input
+                                   file will be overwritten)
 
 Other:
-  -h, --help                     Show this help message and exit
-  --version                      Show program's version number and exit
+  -h, --help                       Show this help message and exit
+  --version                        Show program's version number and exit
 ```
