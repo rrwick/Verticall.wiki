@@ -31,10 +31,7 @@ Required arguments:
 Settings:
   --distance_type {mean,mean_window,median_window,peak_window,
                    mean_vertical_window,median_vertical_window,mean_vertical}
-                                   Which distance to use in matrix (choose from mean, mean_window,
-                                   median_window, peak_window, mean_vertical_window,
-                                   median_vertical_window and mean_vertical, default:
-                                   median_vertical_window)
+                                   Which distance to use in matrix (default: median_vertical_window)
   --asymmetrical                   Do not average pairs to make symmetrical matrices (default: make
                                    matrices symmetrical)
   --no_jukes_cantor                Do not apply Jukes-Cantor correction (default: apply Jukes-Cantor
