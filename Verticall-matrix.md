@@ -15,33 +15,38 @@ One of its most important options is `--distance_type` which specifies which dis
 
 ```
 usage: verticall matrix -i IN_FILE -o OUT_FILE
-                        [--distance_type {mean,mean_window,median_window,peak_window,mean_vertical_window,median_vertical_window,mean_vertical}]
+                        [--distance_type {mean,mean_window,median_window,
+                                          peak_window,mean_vertical_window,median_vertical_window,mean_vertical}]
                         [--asymmetrical] [--no_jukes_cantor] [--multi {first,exclude,low,high}]
-                        [--names NAMES] [-h] [--version]
+                        [--include_names INCLUDE_NAMES] [--exclude_names EXCLUDE_NAMES] [-h]
+                        [--version]
 
 produce a PHYLIP distance matrix
 
 Required arguments:
-  -i IN_FILE, --in_file IN_FILE  Filename of TSV created by vertical pairwise
+  -i IN_FILE, --in_file IN_FILE    Filename of TSV created by vertical pairwise
   -o OUT_FILE, --out_file OUT_FILE
-                                 Filename of PHYLIP matrix output
+                                   Filename of PHYLIP matrix output
 
 Settings:
   --distance_type {mean,mean_window,median_window,peak_window,mean_vertical_window,median_vertical_window,mean_vertical}
-                                 Which distance to use in matrix (choose from mean, mean_window,
-                                 median_window, peak_window, mean_vertical_window,
-                                 median_vertical_window and mean_vertical, default: median_vertical_window)
-  --asymmetrical                 Do not average pairs to make symmetrical matrices (default: make
-                                 matrices symmetrical)
-  --no_jukes_cantor              Do not apply Jukes-Cantor correction (default: apply Jukes-Cantor
-                                 correction)
+                                   Which distance to use in matrix (choose from mean, mean_window,
+                                   median_window, peak_window, mean_vertical_window,
+                                   median_vertical_window and mean_vertical, default:
+                                   median_vertical_window)
+  --asymmetrical                   Do not average pairs to make symmetrical matrices (default: make
+                                   matrices symmetrical)
+  --no_jukes_cantor                Do not apply Jukes-Cantor correction (default: apply Jukes-Cantor
+                                   correction)
   --multi {first,exclude,low,high}
-                                 Behaviour when there are multiple results for a sample pair
-                                 (default: first)
-  --names NAMES                  Samples names to include in matrix (comma-delimited, default:
-                                 include all samples)
+                                   Behaviour when there are multiple results for a sample pair
+                                   (default: first)
+  --include_names INCLUDE_NAMES    Samples names to include in matrix (comma-delimited, default:
+                                   include all samples)
+  --exclude_names EXCLUDE_NAMES    Samples names to exclude from matrix (comma-delimited, default: do
+                                   not exclude any samples)
 
 Other:
-  -h, --help                     Show this help message and exit
-  --version                      Show program's version number and exit
+  -h, --help                       Show this help message and exit
+  --version                        Show program's version number and exit
 ```
