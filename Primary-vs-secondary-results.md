@@ -44,7 +44,7 @@ Here is the tree made with `--multi exclude` distances, where those four isolate
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_exclude-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_exclude.png" alt="Secondary results - exclude" width="40%"></picture></p>
 
 Here is the tree made with `--multi high` distances, where those four isolates have moved to deeper branches:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_high-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_high.png" alt="Secondary results - exclude" width="40%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_high-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_high.png" alt="Secondary results - high" width="40%"></picture></p>
 
 Here is the tree made with `--multi low` distances, where those four isolates have become part of the largest clade:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_low-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_low.png" alt="Secondary results - exclude" width="40%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_low-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_low.png" alt="Secondary results - low" width="40%"></picture></p>
