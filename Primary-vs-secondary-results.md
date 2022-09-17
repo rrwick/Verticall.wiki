@@ -1,8 +1,11 @@
+This page uses distances and trees made a group of _Klebsiella pneumoniae_ genomes to illustrate primary vs secondary results and `--multi` can be used.
+
+
 ## Close calls
 
 When Verticall analyses a pair of genomes, usually there is a clearly majority component of the distance distribution (see illustrated examples [[1|Illustrated example 1]], [[2|Illustrated example 2]] and [[3|Illustrated example 3]]). But sometimes, there can be a close call, where about half of the distribution supports one distance and half supports another.
 
-Here's an example using two _Klebsiella pneumoniae_ genomes, INF083 and INF201, where about half of the genome supports a close distance and the other half supports a larger distance:
+Here's an example using two genomes, INF028 and INF153, where about half of the genome supports a close distance and the other half supports a larger distance:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/50_50-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/50_50-light.png" alt="Secondary results - 50:50" width="75%"></picture></p>
 
 In this case, the closer peak had 52% of the distribution mass, and so that's what Verticall used for its primary result, giving a distance of 0.00005. The more distant peak had 43% of the distance mass, and if that was used, the distance would have been 0.00476.
@@ -28,9 +31,7 @@ INF083      INF201      75               297216                0.927693605      
 
 ## Example trees
 
-Sometime close-call results can lead to distances that are not compatible with trees. Here I'll use distance and trees made from 20 _Klebsiella pneumoniae_ genomes to illustrate how `--multi` can be used.
-
-Consider these three distances made using `--multi first`:
+Sometime close-call results can lead to distances that are not compatible with trees. Consider these three distances made using `--multi first`:
 * INF028 vs INF153: 0.00005
 * INF028 vs INF251: 0.00447
 * INF153 vs INF251: 0.00009
