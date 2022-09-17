@@ -38,13 +38,13 @@ Consider these three distances made using `--multi first`:
 INF028 are INF251 distant from each other, but both are very close to INF153. This violates the [triangle inequality](https://en.wikipedia.org/wiki/Triangle_inequality) and can thus confuse [[distance-based tree methods]]. Four isolates in this collection (INF083, INF153, INF251 and INF252) exhibit behaviour like this.
 
 Here is the tree made with `--multi first` distances, where those four isolates have strange branch lengths:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_first-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_first.png" alt="Secondary results - first" width="40%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_first-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_first.png" alt="Secondary results - first" width="50%"></picture></p>
 
 Here is the tree made with `--multi exclude` distances, where those four isolates have been removed:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_exclude-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_exclude.png" alt="Secondary results - exclude" width="40%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_exclude-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_exclude.png" alt="Secondary results - exclude" width="50%"></picture></p>
 
 Here is the tree made with `--multi high` distances, where those four isolates have moved to deeper branches:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_high-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_high.png" alt="Secondary results - high" width="40%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_high-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_high.png" alt="Secondary results - high" width="50%"></picture></p>
 
 Here is the tree made with `--multi low` distances, where those four isolates have become part of the largest clade:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_low-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_low.png" alt="Secondary results - low" width="40%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Verticall/wiki/images/secondary_low-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Verticall/wiki/images/secondary_low.png" alt="Secondary results - low" width="50%"></picture></p>
