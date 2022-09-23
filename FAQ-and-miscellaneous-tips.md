@@ -5,6 +5,13 @@ I'm not sure (haven't tried), but probably not. In order to build its distance d
 
 
 
+## Do Verticall results depend on the genome alignment parameters?
+
+I haven't explicitly tested this, but I would guess not much. I tried to choose minimap2 parameters that work for a wide range of scenarios: indexing with `-k15 -w10` and aligning with `-x asm20`. But you're free to use the `--index_options` and `--align_options` settings to experiment with different minimap2 parameters.
+
+
+
+
 ## Fine-tuning parameters
 
 I've tried to set up the [[Verticall pairwise]] parameters to work well for a broad range of bacterial genomes, but you are free to play with these parameters yourself. In particular, you can adjust `--window_count`/`--window_size` to change Verticall's sliding window size and `--smoothing_factor` to change how much it smooths the distribution (see [[Pairwise assembly comparison]]) for details.
