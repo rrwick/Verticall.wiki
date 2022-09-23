@@ -1,3 +1,10 @@
+## Can I use Verticall on viral genomes?
+
+I'm not sure (haven't tried), but probably not. In order to build its distance distribution (see [[Pairwise assembly comparison]]), Verticall needs a large number of sliding windows, and I fear that most viral genomes are too short to provide enough. You're welcome to try, but be prepared to fiddle with parameters, and use [[Verticall view]] to sanity-check its behaviour.
+
+
+
+
 ## Fine-tuning parameters
 
 I've tried to set up the [[Verticall pairwise]] parameters to work well for a broad range of bacterial genomes, but you are free to play with these parameters yourself. In particular, you can adjust `--window_count`/`--window_size` to change Verticall's sliding window size and `--smoothing_factor` to change how much it smooths the distribution (see [[Pairwise assembly comparison]]) for details.
