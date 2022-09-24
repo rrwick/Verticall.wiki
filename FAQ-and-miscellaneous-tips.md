@@ -1,3 +1,12 @@
+## Should I use Verticall or Gubbins?
+
+If you have a dataset that is a good fit for Gubbins (very closely related and not too many genomes), then Gubbins will probably deliver better results. Gubbins is sensitive to small regions of recombination (e.g. 100 bp) whereas Verticall's sliding-window approach means that it will only identify larger regions of recombination.
+
+Verticall is the better choice with datasets outside Gubbins' niche. This can mean datasets too large for Gubbins (using the [[ML tree workflow]]) or datasets too diverse for Gubbins (using the [[distance tree workflow]]).
+
+
+
+
 ## Can I use Verticall on viral genomes?
 
 I'm not sure (haven't tried), but probably not. In order to build its distance distribution (see [[Pairwise assembly comparison]]), Verticall needs a large number of sliding windows, and I fear that most viral genomes are too short to provide enough. You're welcome to try, but be prepared to fiddle with parameters, and use [[Verticall view]] to sanity-check its behaviour.
