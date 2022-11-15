@@ -10,7 +10,7 @@ usage: verticall pairwise -i IN_DIR -o OUT_FILE [-r REFERENCE] [--window_count W
                           [--smoothing_factor SMOOTHING_FACTOR] [--secondary SECONDARY] [--verbose]
                           [--index_options INDEX_OPTIONS] [--align_options ALIGN_OPTIONS]
                           [--allowed_overlap ALLOWED_OVERLAP] [-t THREADS] [--part PART] [--index_only]
-                          [--skip_check] [-h] [--version]
+                          [--skip_check] [--existing_tsv EXISTING_TSV] [-h] [--version]
 
 pairwise analysis of assemblies
 
@@ -50,6 +50,8 @@ Performance:
   --index_only                     Quit after building indices (default: continue to pairwise analysis)
   --skip_check                     Do not carry out the assembly check for duplicate contig names and
                                    ambiguous bases (default: perform the assembly check)
+  --existing_tsv EXISTING_TSV      Verticall will skip any assembly pairs present in this existing TSV
+                                   file (default: do not skip any pairs)
 
 Other:
   -h, --help                       Show this help message and exit
