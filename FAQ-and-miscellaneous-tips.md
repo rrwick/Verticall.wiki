@@ -26,3 +26,25 @@ I haven't explicitly tested this, but I would guess not much. I tried to choose 
 I've tried to set up the [[Verticall pairwise]] parameters to work well for a broad range of bacterial genomes, but you are free to play with these parameters yourself. In particular, you can adjust `--window_count`/`--window_size` to change Verticall's sliding window size and `--smoothing_factor` to change how much it smooths the distribution (see [[Pairwise assembly comparison]]) for details.
 
 If you go down the parameter-tuning road, I recommend using [[Verticall view]] to visualise the effect of your settings.
+
+
+
+
+## Adding genomes to an existing pairwise analysis
+
+Imagine you've done a large pairwise analysis (e.g. 500 genomes, 249500 pairwise comparisons)...
+```bash
+verticall pairwise -i assemblies -o verticall.tsv
+verticall matrix -i verticall.tsv -o verticall.phylip
+fastme --method B --nni B --spr -i verticall.phylip -o verticall.newick
+```
+...and you now have 10 more genomes you'd like to add. You don't have to do the entire analysis with all 510 genomes (259590 pairwise comparisons), which might take a while. Instead, you can use the `--existing_tsv` option to tell Verticall which assembly pairs to skip, and it will only do the analysis for the new assembly pairs (10090 pairwise comparisons).
+
+To do this, add the 10 new assemblies to your `assemblies` directory, and then:
+```bash
+verticall pairwise -i assemblies -o verticall_new.tsv --existing_tsv verticall.tsv
+tail -n+2 verticall_new.tsv >> verticall.tsv  # combine the TSV files excluding the second file's header
+rm verticall_new.tsv
+verticall matrix -i verticall.tsv -o verticall.phylip
+fastme --method B --nni B --spr -i verticall.phylip -o verticall.newick
+```
