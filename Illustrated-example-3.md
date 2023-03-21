@@ -37,6 +37,6 @@ You may have noticed that the contig painting was a bit more lined up in [[examp
 
 ## Distance
 
-The [[mean distance|Distance metrics]] between these two isolates (using the entirety of their alignments) is 0.00304. This is similar to the value you'd get using [Mash](https://mash.readthedocs.io/en/latest/) (distance=0.00406) or [FastANI](https://github.com/ParBLiSS/FastANI) (identity=99.667%, distance=0.00333).
+The [[mean distance|Columns-in-pairwise-tsv-file]] between these two isolates (using the entirety of their alignments) is 0.00304. This is similar to the value you'd get using [Mash](https://mash.readthedocs.io/en/latest/) (distance=0.00406) or [FastANI](https://github.com/ParBLiSS/FastANI) (identity=99.667%, distance=0.00333).
 
-However, that distance includes the horizontally-acquired regions, so if we want the _vertical_ distance (i.e. the distance using only the vertically-inherited parts of the genome), it will be too high. Verticall's [[mean vertical distance|Distance metrics]] only uses the vertically-painted parts of the alignments and gives a much lower distance of 0.00006.
+However, that distance includes the horizontally-acquired regions, so if we want the _vertical_ distance (i.e. the distance using only the vertically-inherited parts of the genome), it will be too high. Verticall's [[mean vertical distance|Columns-in-pairwise-tsv-file]] only uses the vertically-painted parts of the alignments and gives a much lower distance of 0.00006.
