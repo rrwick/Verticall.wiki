@@ -37,6 +37,6 @@ And here is KSB1_8D, the second assembly:
 
 ## Distance
 
-The [[mean distance|Distance metrics]] between these two isolates (using the entirety of their alignments) is 0.04674. This is similar to the value you'd get using [Mash](https://mash.readthedocs.io/en/latest/) (distance=0.04472) or [FastANI](https://github.com/ParBLiSS/FastANI) (identity=95.275%, distance=0.04725).
+The [[mean distance|Columns-in-pairwise-tsv-file]] between these two isolates (using the entirety of their alignments) is 0.04674. This is similar to the value you'd get using [Mash](https://mash.readthedocs.io/en/latest/) (distance=0.04472) or [FastANI](https://github.com/ParBLiSS/FastANI) (identity=95.275%, distance=0.04725).
 
-However, that distance includes the horizontally-acquired regions, so if we want the _vertical_ distance (i.e. the distance using only the vertically-inherited parts of the genome), it will be too low. Verticall's [[mean vertical distance|Distance metrics]] only uses the vertically-painted parts of the alignments and gives a higher distance of 0.05182.
+However, that distance includes the horizontally-acquired regions, so if we want the _vertical_ distance (i.e. the distance using only the vertically-inherited parts of the genome), it will be too low. Verticall's [[mean vertical distance|Columns-in-pairwise-tsv-file]] only uses the vertically-painted parts of the alignments and gives a higher distance of 0.05182.
