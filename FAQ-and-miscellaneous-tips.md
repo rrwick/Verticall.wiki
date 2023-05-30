@@ -2,7 +2,7 @@
 
 If you have a dataset that is a good fit for [Gubbins](https://github.com/nickjcroucher/gubbins) (very closely related and not too many genomes), then Gubbins will probably deliver better results. Gubbins is sensitive to small regions of recombination (e.g. 100 bp) whereas Verticall's sliding-window approach means that it will only identify larger regions of recombination.
 
-Verticall is the better choice with datasets outside Gubbins' niche. This can mean datasets too large for Gubbins (using the [[Alignment tree workflow]]) or datasets too diverse for Gubbins (using the [[distance tree workflow]]).
+Verticall is the better choice with datasets outside Gubbins' niche. This can mean datasets too large for Gubbins (using the [[alignment tree workflow]]) or datasets too diverse for Gubbins (using the [[distance tree workflow]]).
 
 
 
