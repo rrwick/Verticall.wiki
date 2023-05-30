@@ -1,4 +1,4 @@
-The `verticall mask` command is part of the [[Alignment tree workflow]] (see that page for example commands). It takes the TSV file made by `verticall pairwise` and a whole-genome pseudo-alignment, and it produces a version of the alignment with horizontal regions masked out.
+The `verticall mask` command is part of the [[alignment tree workflow]] (see that page for example commands). It takes the TSV file made by `verticall pairwise` and a whole-genome pseudo-alignment, and it produces a version of the alignment with horizontal regions masked out.
 
 
 
