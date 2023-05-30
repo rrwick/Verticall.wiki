@@ -180,7 +180,7 @@ For our toy example, the ambiguous region resolves to vertical:
 
 There are a number of different ways one can extract a distance value from this process – see [[[Columns in pairwise TSV file](https://github.com/rrwick/Verticall/wiki/Columns-in-pairwise-tsv-file)]] for descriptions. However, the most intuitive and useful is likely what Verticall calls the 'mean vertical distance': the number of differences in vertical regions over the total number of vertical positions. For our toy example this is: 4 / 48 = 0.0833. Since the horizontal region was more divergent than the rest of the sequence in this case, the mean vertical distance is less than the simple distance of 0.15 we got from our gap-compressed CIGAR.
 
-If we are only interested in the distance between assemblies (e.g. for the [[Distance tree workflow]]), then we are finished! However, if we are interested in which regions of the assemblies are vertical or horizontal, then there is one more step...
+If we are only interested in the distance between assemblies (e.g. for the [[distance tree workflow]]), then we are finished! However, if we are interested in which regions of the assemblies are vertical or horizontal, then there is one more step...
 
 
 
@@ -196,7 +196,7 @@ assembly B: TGGTCTCAGAGGAACTGCCGCTATTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
 ```
 Note that in addition to vertical and horizontal (which came from the painted CIGAR) there is a third 'colour': unaligned (shown above as `U`). This indicates which regions of the assemblies were not covered by any of the pairwise alignments, i.e. sequences unique to just one of the assemblies.
 
-This contig-level painting is needed for the [[Alignment tree workflow]], where we want to mask out parts of a whole-genome pseudo-alignment.
+This contig-level painting is needed for the [[alignment tree workflow]], where we want to mask out parts of a whole-genome pseudo-alignment.
 
 
 
