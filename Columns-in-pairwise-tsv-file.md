@@ -38,13 +38,13 @@ Columns 12–14 describe the mass peak the following columns are based on:
   <li><code>peak_mass</code>: the mass associated with this peak. Primary results will have the largest mass for the pair.</li>
 </ol>
 
-Columns 15 and 16 describe the [[alignment painting|Painting alignments]]:
+Columns 15 and 16 describe the alignment painting:
 <ol start="15">
   <li><code>alignments_vertical_fraction</code>: the fraction of the alignments painted vertical (expressed as a percentage).</li>
   <li><code>alignments_horizontal_fraction</code>: the fraction of the alignments painted horizontal (expressed as a percentage).</li>
 </ol>
 
-Columns 17–20 provide [[genomic distances|Distance metrics]] based on the vertically painted regions of the alignments:
+Columns 17–20 provide genomic distances based on the vertically painted regions of the alignments:
 <ol start="17">
   <li><code>mean_vertical_window_distance</code>: the mean of all vertically painted windows in the alignments.</li>
   <li><code>median_vertical_window_distance</code>: the <a href="https://en.wikipedia.org/wiki/Median#Interpolated_median">interpolated median</a> of all vertically painted windows in the alignments.</li>
@@ -62,7 +62,7 @@ Columns 21–26 give an overview of the [[contig painting|Painting contigs]] for
   <li><code>assembly_b_unaligned_fraction</code>: the fraction of assembly B painted unaligned (expressed as a percentage).</li>
 </ol>
 
-Columns 27–32 describe the [[contig painting|Painting contigs]] in detail for each assembly. These columns can be quite lengthy, especially when the assemblies contain many contigs:
+Columns 27–32 describe the contig painting in detail for each assembly. These columns can be quite lengthy, especially when the assemblies contain many contigs:
 <ol start="27">
   <li><code>assembly_a_vertical_regions</code>: regions of assembly A painted vertical (expressed as a comma-delimited list of contig:start-end).</li>
   <li><code>assembly_a_horizontal_regions</code>: regions of assembly A painted horizontal (expressed as a comma-delimited list of contig:start-end).</li>
