@@ -1,9 +1,9 @@
 This page described how to use Verticall to produce a distance-based tree. This workflow is best suited to collections of closely related isolates which are too large for [Gubbins](https://github.com/nickjcroucher/gubbins).
 
 Some key points about the alignment tree workflow:
-* It requires a whole-genome pseudo-alignment, and is thus better suited to closely-related groups of isolates. If your isolates are diverse, consider using the [[Distance tree workflow]] instead.
+* It requires a whole-genome pseudo-alignment, and is thus better suited to closely-related groups of isolates. If your isolates are diverse, consider using the [[distance tree workflow]] instead.
 * It is fast and scales well with the number of isolates: _O_(_n_). So this workflow is suitable for very large datasets containing thousands of isolates.
-* It filters out recombination in only one way: by painting the contigs and ignoring horizontal parts relative to a reference. This means it is not as sensitive as the [[Distance tree workflow]] or [Gubbins](https://github.com/nickjcroucher/gubbins).
+* It filters out recombination in only one way: by painting the contigs and ignoring horizontal parts relative to a reference. This means it is not as sensitive as the [[distance tree workflow]] or [Gubbins](https://github.com/nickjcroucher/gubbins).
 
 
 
@@ -34,7 +34,7 @@ This [[Verticall pairwise]] command will perform pairwise comparisons of each as
 ```bash
 verticall pairwise -i assemblies -o verticall.tsv -r reference.fasta
 ```
-Unlike in the [[Distance tree workflow]], this will _not_ perform all pairwise comparisons between assemblies. This means it scales _O_(_n_) with the number of assemblies, so it should be fast even for large collections.
+Unlike in the [[distance tree workflow]], this will _not_ perform all pairwise comparisons between assemblies. This means it scales _O_(_n_) with the number of assemblies, so it should be fast even for large collections.
 
 
 
