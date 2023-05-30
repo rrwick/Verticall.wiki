@@ -1,4 +1,4 @@
-This page describes in detail the logic behind by the [[Verticall pairwise]] command. While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[ML tree workflow]]), pairwise comparisons are at the core of its analysis. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
+This page describes in detail the logic behind by the [[Verticall pairwise]] command. While Verticall is typically run on a group of assemblies (see [[Distance tree workflow]] and [[Alignment tree workflow]]), pairwise comparisons are at the core of its analysis. So to understand how Verticall works, it's best to think about a single pairwise comparison: assembly A vs assembly B.
 
 Briefly, Verticall uses a nonparametric approach to identify what parts of the assemblies are vertically-inherited or horizontally-inherited, relative to each other. This allows for a genomic distance that is less influenced (ideally not at all) by horizontal gene transfer. If you're interested in the nitty-gritty of how it works, read on!
 
@@ -196,7 +196,7 @@ assembly B: TGGTCTCAGAGGAACTGCCGCTATTTACACGTATCCGTAGGACGAACCTAAGCCGATCTATCTAGCC
 ```
 Note that in addition to vertical and horizontal (which came from the painted CIGAR) there is a third 'colour': unaligned (shown above as `U`). This indicates which regions of the assemblies were not covered by any of the pairwise alignments, i.e. sequences unique to just one of the assemblies.
 
-This contig-level painting is needed for the [[ML tree workflow]], where we want to mask out parts of a whole-genome pseudo-alignment.
+This contig-level painting is needed for the [[Alignment tree workflow]], where we want to mask out parts of a whole-genome pseudo-alignment.
 
 
 
