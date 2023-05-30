@@ -17,14 +17,14 @@ Briefly, Verticall works by conducting pairwise alignment between genome assembl
 
 Verticall can be run in two distinct ways, each with their advantages:
 1. Conduct all pairwise assembly comparisons and use the results to build a distance matrix. You can then use that distance matrix to build a distance tree. This mode is appropriate for diverse datasets, even spanning multiple species. See [[Distance tree workflow]] for details.
-2. Compare each assembly to a reference genome to mask horizontal regions from a SNP matrix. You can then use that masked SNP matrix to build an ML tree. This mode is appropriate for very large datasets with thousands of genomes. See [[ML tree workflow]] for details.
+2. Compare each assembly to a reference genome to mask horizontal regions from a SNP matrix. You can then use that masked SNP matrix to build an ML tree. This mode is appropriate for very large datasets with thousands of genomes. See [[Alignment tree workflow]] for details.
 
 
 
 ## Some caveats
 
 Before you dive in to using Verticall, here are some things to keep in mind:
-* Verticall doesn't build trees itself. It just produces a distance matrix (if you used the [[Distance tree workflow]]) or a masked alignment (if you used the [[ML tree workflow]]). The actual tree-building needs to be done by a separate program.
+* Verticall doesn't build trees itself. It just produces a distance matrix (if you used the [[Distance tree workflow]]) or a masked alignment (if you used the [[Alignment tree workflow]]). The actual tree-building needs to be done by a separate program.
 * Since Verticall is assembly-based, you'll need to assemble your genomes before you can use it. Good assemblies (e.g. with a big N50) are better, but fragmented assemblies are okay.
 * Verticall takes a more broad-brushstroke approach to finding recombination than Gubbins, i.e. it finds/masks recombination in larger chunks. This means that if your dataset is suitable for Gubbins (i.e. a small and closely related group of genomes), then it will probably give you better results.
 
