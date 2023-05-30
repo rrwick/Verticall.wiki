@@ -52,7 +52,7 @@ Columns 17–20 provide genomic distances based on the vertically painted region
   <li><code>r/m</code>: the number of genomic differences in horizontally painted regions divided by the number of genomic differences in vertically painted regions.</li>
 </ol>
 
-Columns 21–26 give an overview of the [[contig painting|Painting contigs]] for each assembly:
+Columns 21–26 give an overview of the contig painting for each assembly:
 <ol start="21">
   <li><code>assembly_a_vertical_fraction</code>: the fraction of assembly A painted vertical (expressed as a percentage).</li>
   <li><code>assembly_a_horizontal_fraction</code>: the fraction of assembly A painted horizontal (expressed as a percentage).</li>
