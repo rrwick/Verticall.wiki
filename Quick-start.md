@@ -39,7 +39,7 @@ fastme --method B --nni B --spr -i verticall.phylip -o verticall.newick
 
 
 
-## ML tree
+## Alignment tree
 
 Requirements:
 * a directory containing an assembly for each of your genomes in FASTA format
