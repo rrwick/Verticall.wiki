@@ -3,7 +3,7 @@
 * How to run Verticall
   * [[Quick start]]
   * [[Distance tree workflow]]
-  * [[ML tree workflow]]
+  * [[Alignment tree workflow]]
 * Usage information
   * [[Verticall pairwise]]
   * [[Verticall view]]
