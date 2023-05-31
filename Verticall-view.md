@@ -1,5 +1,6 @@
 The `verticall view` command is an optional step to visualise some of Verticall's inner workings using interactive plots. It operates on a single assembly pair. This step is not required for any workflow, but it can help you to understand exactly why Verticall behaved the way it did for a particular pair of assemblies. When run, `verticall view` produces four plots, examples of which are shown below.
 
+Note that if you are running Verticall on a remote server (e.g. connecting via ssh), then `verticall view` might not be able to display the plots ([read more here](https://stackoverflow.com/questions/3453188/matplotlib-display-plot-on-a-remote-machine)). The easiest option is to copy the assemblies to your computer and run `verticall view` locally. 
 
 
 
