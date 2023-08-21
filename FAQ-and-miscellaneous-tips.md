@@ -1,3 +1,16 @@
+## Should I use the distance tree workflow or alignment tree workflow?
+
+Short answer: if your dataset is very large and very closely related, then the [[alignment tree workflow]] is probably best. Otherwise, I'd recommend the [[distance tree workflow]].
+
+Advantages to the [[distance tree workflow]]:
+* Usually does a better job at filtering out the effect of recombination (in my experience).
+* Suitable for very diverse datasets (e.g. spanning a genus).
+
+Advantages to the [[alignment tree workflow]]:
+* Faster, especially for large datasets.
+* Allows for robust alignment-based tree inference, e.g. with [IQ-TREE](http://www.iqtree.org).
+
+
 ## Should I use Verticall or Gubbins?
 
 If you have a dataset that is a good fit for [Gubbins](https://github.com/nickjcroucher/gubbins) (very closely related and not too many genomes), then Gubbins will probably deliver better results. Gubbins is sensitive to small regions of recombination (e.g. 100 bp) whereas Verticall's sliding-window approach means that it will only identify larger regions of recombination.
