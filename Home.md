@@ -34,4 +34,6 @@ Before you dive in to using Verticall, here are some things to keep in mind:
 
 Are you new to Verticall and interested in trying it out? If so, you'll first need to get it installed, so check out the [[Software requirements and installation]] page. Then head over to the [[Quick start]] page for a concise overview on how to run Verticall.
 
-A manuscript for Verticall is in the works, so stay tuned!
+A manuscript for Verticall is in the works, so stay tuned! If you need to cite it in the meantime, you can cite this repo using this DOI:
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.8354259.svg)](https://doi.org/10.5281/zenodo.8354259)
