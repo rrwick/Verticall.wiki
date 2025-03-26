@@ -1,4 +1,4 @@
-This page described how to use Verticall to produce a alignment-based tree. This workflow is best suited to collections of closely related isolates which are too large for [Gubbins](https://github.com/nickjcroucher/gubbins).
+This page described how to use Verticall to produce an alignment-based tree. This workflow is best suited to collections of closely related isolates which are too large for [Gubbins](https://github.com/nickjcroucher/gubbins).
 
 Some key points about the alignment tree workflow:
 * It requires a whole-genome pseudo-alignment, and is thus better suited to closely-related groups of isolates. If your isolates are diverse, consider using the [[distance tree workflow]] instead.
