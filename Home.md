@@ -34,6 +34,9 @@ Before you dive in to using Verticall, here are some things to keep in mind:
 
 Are you new to Verticall and interested in trying it out? If so, you'll first need to get it installed, so check out the [[Software requirements and installation]] page. Then head over to the [[Quick start]] page for a concise overview on how to run Verticall.
 
-A manuscript for Verticall is in the works, so stay tuned! If you need to cite it in the meantime, you can cite this repo using this DOI:
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.8354259.svg)](https://doi.org/10.5281/zenodo.8354259)
+
+## Citation
+
+If you use Verticall in your research, please cite the following preprint:<br>
+[Odih EE, Wick RR, Holt KE (2026). Verticall: A fast and robust tool for recombination detection in large-scale bacterial genomic datasets. _bioRxiv_. doi:10.64898/2026.04.21.719734.](https://doi.org/10.64898/2026.04.21.719734)
